@@ -1,0 +1,13 @@
+vmId,name,role,pes,mipsPerPe,ramMb,storageMb,bwMbps,description
+1,Web Server 1,WEB,4,10000,8192,51200,1000,Public web front end
+2,Web Server 2,WEB,4,10000,8192,51200,1000,Public web front end
+3,API Server 1,API,8,10000,16384,102400,1000,Application and API services
+4,API Server 2,API,8,10000,16384,102400,1000,Application and API services
+5,Database Primary,DB_PRIMARY,8,10000,32768,512000,1000,Transactional database primary
+6,Database Replica,DB_REPLICA,8,10000,32768,512000,1000,Read replica and recovery
+7,CI/CD Server,CICD,8,10000,16384,204800,1000,Deployment and pipeline orchestration
+8,Build Server,BUILD,8,10000,16384,204800,1000,Compilation and container builds
+9,Monitoring,MONITORING,4,10000,8192,102400,1000,Metrics logs and alerting
+10,Storage Server,STORAGE,4,10000,16384,1048576,1000,Object storage and backups
+11,QA Testing,QA,4,10000,8192,102400,1000,Manual and automated test execution
+12,QA Automation,QA_AUTOMATION,4,10000,8192,102400,1000,Regression and integration automation

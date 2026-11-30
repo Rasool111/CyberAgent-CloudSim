@@ -1,0 +1,10 @@
+departmentId,departmentName,unitType,employeeCount,mainResponsibilities,servicesUsed,workloadProfile
+D01,Executive Management,EXECUTIVE_OFFICE,1,Strategy governance and executive reporting,Management dashboard,Low frequency high priority
+D02,Software Engineering,DEPARTMENT,14,Product design implementation and code review,Web/API platform and CI,High continuous API and build workload
+D03,Cloud & DevOps,DEPARTMENT,5,Cloud operations deployment automation and observability,CI/CD monitoring and storage,Deployment bursts and continuous monitoring
+D04,Cybersecurity,DEPARTMENT,5,Security engineering vulnerability management and log analysis,Security scanners and log pipeline,Periodic CPU-intensive analysis
+D05,QA & Testing,DEPARTMENT,6,Automated integration regression and performance testing,QA environments and automation,High parallel test execution
+D06,UI/UX Design,DEPARTMENT,4,User research interaction design and visual production,Design tools and asset processing,Moderate media processing
+D07,AI & Data,DEPARTMENT,4,Data engineering analytics and model inference,Data platform and APIs,CPU-intensive batch and inference
+D08,Sales & Marketing,DEPARTMENT,6,Customer acquisition CRM and market reporting,CRM and reporting services,Interactive low latency queries
+D09,HR Finance & Administration,DEPARTMENT,5,People finance payroll and internal administration,Internal systems and reports,Scheduled transactional workload

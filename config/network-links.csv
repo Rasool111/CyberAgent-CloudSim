@@ -1,0 +1,15 @@
+source,target,bandwidthMbps,delayMs,securityBoundary
+Internet,R1,100,20,External ingress
+R1,FW1,1000,2,External to security perimeter
+FW1,SW-Core,1000,1,Firewall to core
+SW-Core,SW-DMZ,10000,0.5,Core to DMZ
+SW-Core,SW-LAN,10000,0.5,Core to internal LAN
+SW-DMZ,LB1,10000,0.5,DMZ access
+LB1,WEB1,10000,1,Load balancer to web tier
+LB1,WEB2,10000,1,Load balancer to web tier
+SW-LAN,API1,10000,0.5,Internal application tier
+SW-LAN,API2,10000,0.5,Internal application tier
+SW-LAN,DB1,10000,0.5,Database network
+SW-LAN,DB2,10000,0.5,Database network
+SW-LAN,ST1,10000,0.5,Storage network
+SW-LAN,MON1,10000,0.5,Management network

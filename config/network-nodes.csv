@@ -1,0 +1,15 @@
+nodeId,name,type,securityZone,simulationMapping,responsibility
+R1,Edge Router,Router,External,SimEntityNullBase,Internet connectivity and routing
+FW1,Perimeter Firewall,Firewall,External,SimEntityNullBase,Network security policy enforcement
+SW-Core,Core Switch,Switch,Core,RootSwitch,Core network switching
+SW-DMZ,DMZ Switch,Switch,DMZ,AggregateSwitch,DMZ connectivity
+SW-LAN,Internal LAN Switch,Switch,Internal,AggregateSwitch,Internal LAN connectivity
+LB1,Load Balancer,Server/NetworkEntity,DMZ,SimEntityNullBase,Traffic distribution
+WEB1,Web Server 1,Server,DMZ,NetworkVm 1,Web application
+WEB2,Web Server 2,Server,DMZ,NetworkVm 2,Web application
+API1,API Server 1,Server,Internal,NetworkVm 3,Application services
+API2,API Server 2,Server,Internal,NetworkVm 4,Application services
+DB1,Primary Database,Server,Database,NetworkVm 5,Transactional data
+DB2,Database Replica,Server,Database,NetworkVm 6,Read replica and recovery
+ST1,Storage Server,Server,Internal,NetworkVm 10,Storage and backup
+MON1,Monitoring and CI,Server,Management,NetworkVm 7;NetworkVm 9,Monitoring and CI
