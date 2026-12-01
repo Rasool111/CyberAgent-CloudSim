@@ -1,0 +1,11 @@
+Experiment: EXP-PEAK-BF-TS
+Scenario: peak
+Allocation policy: BestFit
+Scheduling policy: TimeShared
+Cloudlets: 5000 total, 5000 completed, 0 failed
+Makespan seconds: 3274.127325
+Average execution seconds: 903.202163
+Average waiting seconds: 0.000000
+CPU utilization percent: 6.9076
+Total cost USD: 148.531298570
+Broker-to-datacenter network delay ms: 24.500000

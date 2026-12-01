@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAgent Technologies Cloud Infrastructure Simulation Report</title>
+<style>
+@page { size: A4; margin: 13mm 12mm 15mm 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d2733; font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif; font-size: 10.5pt; line-height: 1.62; }
+.cover { min-height: 92vh; padding: 35mm 15mm 20mm; background: linear-gradient(135deg,#0b2e4f 0%,#1f4e79 55%,#2e75b6 100%); color: #fff; page-break-after: always; }
+.brand { letter-spacing: .24em; font-size: 11pt; font-weight: 700; color: #d7e9ff; }
+h1 { font-family: 'Noto Kufi Arabic', 'Noto Naskh Arabic', 'DejaVu Sans', sans-serif; font-size: 34pt; line-height: 1.2; margin: 12mm 0 5mm; }
+.slogan { font-size: 18pt; color: #ffd27a; margin: 0 0 12mm; }
+.subtitle { font-size: 15pt; line-height: 1.55; max-width: 150mm; color: #e9f3ff; }
+.meta { margin-top: 24mm; border-top: 1px solid #7fa9d3; padding-top: 5mm; font-size: 10pt; color: #d7e9ff; }
+nav.toc { padding: 7mm 8mm; border: 1px solid #cbd8e6; background: #f5f9fd; border-radius: 3mm; margin: 8mm 0; page-break-after: always; }
+nav.toc ol { columns: 2; margin: 3mm 0 0; padding-inline-start: 6mm; }
+nav.toc li { margin: 1.8mm 0; }
+a { color: #1f5f9e; text-decoration: none; }
+section { margin-top: 8mm; }
+h2 { font-family: 'Noto Kufi Arabic', 'Noto Naskh Arabic', 'DejaVu Sans', sans-serif; color: #1f4e79; font-size: 20pt; border-bottom: 2px solid #2e75b6; padding-bottom: 2mm; margin: 0 0 4mm; page-break-after: avoid; }
+h3 { color: #2e5f3e; font-size: 13pt; margin: 5mm 0 2mm; }
+p { margin: 0 0 3mm; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; font-size: 8.5pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #1f4e79; color: #fff; text-align: start; padding: 2mm 1.8mm; border: 1px solid #173b5c; font-weight: 700; }
+td { padding: 1.6mm 1.8mm; border: 1px solid #cbd8e6; vertical-align: top; }
+tbody tr:nth-child(even) { background: #f2f7fc; }
+.note { background: #eef6fb; border-inline-start: 4px solid #2e75b6; padding: 3mm 4mm; border-radius: 1.5mm; }
+.warning { background: #fff4e5; border-inline-start: 4px solid #c55a11; padding: 3mm 4mm; border-radius: 1.5mm; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 5mm 0; }
+.card { border: 1px solid #cbd8e6; border-radius: 3mm; padding: 4mm; background: #f8fbfe; }
+.card .kicker { color: #1f4e79; font-weight: 700; }
+.card .big { font-size: 25pt; font-weight: 700; color: #2e75b6; line-height: 1.1; }
+.card .small { font-size: 8.5pt; color: #4a5765; margin-top: 2mm; }
+.findings { background: #f3f9ef; border: 1px solid #b8d7a8; border-radius: 2mm; padding: 3mm 5mm; }
+.checks { background: #f8fbfe; border: 1px solid #cbd8e6; border-radius: 2mm; padding: 4mm 8mm; }
+figure { margin: 5mm 0 8mm; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 170mm; border: 1px solid #d5dee8; border-radius: 2mm; background: #fff; }
+figcaption { color: #52606d; font-size: 8.5pt; margin-top: 2mm; }
+code { background: #eef2f6; padding: .5mm 1.2mm; border-radius: 1mm; font-size: 9pt; }
+pre { background: #0f2438; color: #d8ecff; padding: 4mm; border-radius: 2mm; direction: ltr; text-align: left; font-size: 9pt; overflow-wrap: anywhere; }
+footer { margin-top: 12mm; border-top: 1px solid #cbd8e6; padding-top: 3mm; color: #677482; font-size: 8pt; text-align: center; }
+.page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="brand">CYBERAGENT TECHNOLOGIES</div>
+<h1>Cloud Infrastructure Simulation Report</h1>
+<p class="slogan">Engineering the Digital Future.</p>
+<p class="subtitle">Enterprise workload, scheduling, network and cost analysis using CloudSim Plus 8.0.0</p>
+<div class="meta">Prepared 01 December 2026 &middot; Evidence generated from actual simulation runs &middot; Currency: USD</div>
+</div>
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#summary">Executive summary</a></li><li><a href="#company">Company profile</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#network">Network topology</a></li><li><a href="#workload">Workload scenarios</a></li><li><a href="#method">Scheduling and measurement method</a></li><li><a href="#results">Measured results</a></li><li><a href="#charts">Charts</a></li><li><a href="#cost">Cost analysis</a></li><li><a href="#diagrams">Architecture diagrams</a></li><li><a href="#validation">Validation</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#reproduce">Reproduction</a></li></ol></nav>
+<section id="summary"><h2>1. Executive summary</h2>
+<p>This report evaluates CyberAgent Technologies' cloud environment across <strong>18 measured experiments</strong>: three workload scenarios, three VM allocation policies and two cloudlet scheduling policies. The simulation processed <strong>54,000 cloudlets</strong> with a <strong>100.00% success rate</strong>. The modelled cost across the complete matrix was <strong>$1,589.4343</strong> at illustrative, configurable rates.</p>
+<div class="cards">
+<div class="card"><div class="kicker">Normal load</div><div class="big">1,000</div><div>cloudlets</div><div class="small">Fastest: EXP-NORMAL-FF-TS<br>583.976 s</div></div>
+<div class="card"><div class="kicker">High load</div><div class="big">3,000</div><div>cloudlets</div><div class="small">Fastest: EXP-HIGH-FF-SS<br>1,728.014 s</div></div>
+<div class="card"><div class="kicker">Peak load</div><div class="big">5,000</div><div>cloudlets</div><div class="small">Fastest: EXP-PEAK-FF-SS<br>3,053.068 s</div></div>
+</div>
+<p>The fastest normal-load run was <strong>EXP-NORMAL-FF-TS</strong>; the fastest high-load run was <strong>EXP-HIGH-FF-SS</strong>; the fastest peak-load run was <strong>EXP-PEAK-FF-SS</strong>. These comparisons are measured within this simulation model, not vendor benchmarks.</p>
+</section>
+<section id="company"><h2>2. Company profile</h2>
+<p>CyberAgent Technologies is a Software Development &amp; Technology Solutions organisation with <strong>50 employees</strong>. The supplied headcount table contains nine organisational units: eight delivery departments plus the Executive Management Office. The brief separately requires eight departments, so the executive unit is modelled as a governance office rather than a ninth department.</p>
+<table><thead><tr><th>Unit</th><th>Name</th><th>Type</th><th>Employees</th><th>Primary services</th></tr></thead><tbody><tr><td>D01</td><td>Executive Management</td><td>Executive office</td><td>1</td><td>Management dashboard</td></tr><tr><td>D02</td><td>Software Engineering</td><td>Department</td><td>14</td><td>Web/API platform and CI</td></tr><tr><td>D03</td><td>Cloud &amp; DevOps</td><td>Department</td><td>5</td><td>CI/CD monitoring and storage</td></tr><tr><td>D04</td><td>Cybersecurity</td><td>Department</td><td>5</td><td>Security scanners and log pipeline</td></tr><tr><td>D05</td><td>QA &amp; Testing</td><td>Department</td><td>6</td><td>QA environments and automation</td></tr><tr><td>D06</td><td>UI/UX Design</td><td>Department</td><td>4</td><td>Design tools and asset processing</td></tr><tr><td>D07</td><td>AI &amp; Data</td><td>Department</td><td>4</td><td>Data platform and APIs</td></tr><tr><td>D08</td><td>Sales &amp; Marketing</td><td>Department</td><td>6</td><td>CRM and reporting services</td></tr><tr><td>D09</td><td>HR Finance &amp; Administration</td><td>Department</td><td>5</td><td>Internal systems and reports</td></tr></tbody></table>
+<p class="note">Headcount validation: 50 employees across 8 departments and one executive office.</p>
+</section>
+<section id="infrastructure"><h2>3. Infrastructure</h2>
+<p>The simulated datacenter contains <strong>4 physical hosts</strong>, each with 32 processing elements at 10,000 MIPS per PE, 128 GB RAM, 4 TB storage and 10 Gbps networking. The VM catalogue contains <strong>12 VMs</strong> totalling <strong>72 vCPUs</strong> and <strong>184 GB RAM</strong>.</p>
+<table><thead><tr><th>VM</th><th>Name</th><th>Role</th><th>vCPU</th><th>RAM GB</th><th>Storage GB</th><th>Purpose</th></tr></thead><tbody><tr><td>1</td><td>Web Server 1</td><td>WEB</td><td>4</td><td>8</td><td>50</td><td>Public web front end</td></tr><tr><td>2</td><td>Web Server 2</td><td>WEB</td><td>4</td><td>8</td><td>50</td><td>Public web front end</td></tr><tr><td>3</td><td>API Server 1</td><td>API</td><td>8</td><td>16</td><td>100</td><td>Application and API services</td></tr><tr><td>4</td><td>API Server 2</td><td>API</td><td>8</td><td>16</td><td>100</td><td>Application and API services</td></tr><tr><td>5</td><td>Database Primary</td><td>DB_PRIMARY</td><td>8</td><td>32</td><td>500</td><td>Transactional database primary</td></tr><tr><td>6</td><td>Database Replica</td><td>DB_REPLICA</td><td>8</td><td>32</td><td>500</td><td>Read replica and recovery</td></tr><tr><td>7</td><td>CI/CD Server</td><td>CICD</td><td>8</td><td>16</td><td>200</td><td>Deployment and pipeline orchestration</td></tr><tr><td>8</td><td>Build Server</td><td>BUILD</td><td>8</td><td>16</td><td>200</td><td>Compilation and container builds</td></tr><tr><td>9</td><td>Monitoring</td><td>MONITORING</td><td>4</td><td>8</td><td>100</td><td>Metrics logs and alerting</td></tr><tr><td>10</td><td>Storage Server</td><td>STORAGE</td><td>4</td><td>16</td><td>1024</td><td>Object storage and backups</td></tr><tr><td>11</td><td>QA Testing</td><td>QA</td><td>4</td><td>8</td><td>100</td><td>Manual and automated test execution</td></tr><tr><td>12</td><td>QA Automation</td><td>QA_AUTOMATION</td><td>4</td><td>8</td><td>100</td><td>Regression and integration automation</td></tr></tbody></table>
+</section>
+<section id="network"><h2>4. Logical network topology</h2>
+<p>The company network is modelled with <strong>exactly 14 logical nodes</strong> and <strong>14 required links</strong>. The Internet endpoint is shown on the diagram but is deliberately excluded from the 14-node count. The values below are the configured link values; CloudSim Plus BRITE uses them for control-plane event delays.</p>
+<table><thead><tr><th>Source</th><th>Target</th><th>Bandwidth</th><th>Delay</th><th>Security boundary</th></tr></thead><tbody><tr><td>Internet</td><td>R1</td><td>100 Mbps</td><td>20 ms</td><td>External ingress</td></tr><tr><td>R1</td><td>FW1</td><td>1000 Mbps</td><td>2 ms</td><td>External to security perimeter</td></tr><tr><td>FW1</td><td>SW-Core</td><td>1000 Mbps</td><td>1 ms</td><td>Firewall to core</td></tr><tr><td>SW-Core</td><td>SW-DMZ</td><td>10000 Mbps</td><td>0.5 ms</td><td>Core to DMZ</td></tr><tr><td>SW-Core</td><td>SW-LAN</td><td>10000 Mbps</td><td>0.5 ms</td><td>Core to internal LAN</td></tr><tr><td>SW-DMZ</td><td>LB1</td><td>10000 Mbps</td><td>0.5 ms</td><td>DMZ access</td></tr><tr><td>LB1</td><td>WEB1</td><td>10000 Mbps</td><td>1 ms</td><td>Load balancer to web tier</td></tr><tr><td>LB1</td><td>WEB2</td><td>10000 Mbps</td><td>1 ms</td><td>Load balancer to web tier</td></tr><tr><td>SW-LAN</td><td>API1</td><td>10000 Mbps</td><td>0.5 ms</td><td>Internal application tier</td></tr><tr><td>SW-LAN</td><td>API2</td><td>10000 Mbps</td><td>0.5 ms</td><td>Internal application tier</td></tr><tr><td>SW-LAN</td><td>DB1</td><td>10000 Mbps</td><td>0.5 ms</td><td>Database network</td></tr><tr><td>SW-LAN</td><td>DB2</td><td>10000 Mbps</td><td>0.5 ms</td><td>Database network</td></tr><tr><td>SW-LAN</td><td>ST1</td><td>10000 Mbps</td><td>0.5 ms</td><td>Storage network</td></tr><tr><td>SW-LAN</td><td>MON1</td><td>10000 Mbps</td><td>0.5 ms</td><td>Management network</td></tr></tbody></table>
+<p class="note"><strong>Modelling note.</strong> CloudSim Plus 8 VMs are not SimEntity objects. Service nodes therefore use real SimEntity topology endpoints and a separate, validated VM-to-node mapping. This preserves the exact 14-node logical inventory while allowing CloudSim's network events to use the configured delays.</p>
+</section>
+<section id="workload"><h2>5. Workload scenarios</h2>
+<p>Workloads are generated deterministically from the configured seed <strong>20261130</strong>. Every task category appears in every scenario, and the same scenario workload is reused across all six policy combinations.</p>
+<table><thead><tr><th>Scenario</th><th>Active users</th><th>Cloudlets</th><th>Label</th></tr></thead><tbody><tr><td>Normal</td><td>50</td><td>1,000</td><td>Normal load</td></tr><tr><td>High</td><td>150</td><td>3,000</td><td>High load</td></tr><tr><td>Peak</td><td>250</td><td>5,000</td><td>Peak load</td></tr></tbody></table>
+</section>
+<section id="method"><h2>6. Scheduling and measurement method</h2>
+<p>Each of the 18 combinations uses a fresh CloudSim Plus simulation. <strong>FirstFit</strong> selects the first suitable host in stable order. <strong>BestFit</strong> selects the suitable host with the least remaining capacity. <strong>WorstFit</strong> selects the suitable host with the most remaining capacity. <strong>TimeShared</strong> lets cloudlets share a VM's PEs over time; <strong>SpaceShared</strong> reserves VM PEs for exclusive use.</p>
+<p>Execution time is measured from the cloudlet's actual start to finish. Waiting time is the measured interval before execution. Makespan is the latest measured finish time. CPU utilisation is successful cloudlet MI divided by cluster capacity and makespan. Throughput is completed cloudlets per second and per hour. Success rate counts SUCCESS cloudlets divided by submitted cloudlets.</p>
+</section>
+<section id="results"><h2>7. Measured results</h2>
+<p>The table is a direct summary of the 18 measured runs. Full cloudlet-level evidence is in <code>results/normal-load.csv</code>, <code>results/high-load.csv</code>, <code>results/peak-load.csv</code> and the per-experiment folders.</p>
+<table><thead><tr><th>Experiment</th><th>Load</th><th>Allocation</th><th>Scheduler</th><th>Cloudlets</th><th>Success</th><th>Makespan</th><th>Avg exec</th><th>Avg wait</th><th>CPU util</th><th>Per hour</th><th>Cost</th></tr></thead><tbody><tr><td>EXP-NORMAL-FF-TS</td><td>Normal</td><td>FirstFit</td><td>TimeShared</td><td>1,000</td><td>100.00%</td><td>583.976 s</td><td>147.279 s</td><td>0.000 s</td><td>7.37%</td><td>6,165</td><td>$28.2243</td></tr><tr><td>EXP-NORMAL-FF-SS</td><td>Normal</td><td>FirstFit</td><td>SpaceShared</td><td>1,000</td><td>100.00%</td><td>586.076 s</td><td>5.577 s</td><td>90.795 s</td><td>7.34%</td><td>6,143</td><td>$28.2257</td></tr><tr><td>EXP-NORMAL-BF-TS</td><td>Normal</td><td>BestFit</td><td>TimeShared</td><td>1,000</td><td>100.00%</td><td>583.976 s</td><td>147.279 s</td><td>0.000 s</td><td>7.37%</td><td>6,165</td><td>$28.2243</td></tr><tr><td>EXP-NORMAL-BF-SS</td><td>Normal</td><td>BestFit</td><td>SpaceShared</td><td>1,000</td><td>100.00%</td><td>586.076 s</td><td>5.577 s</td><td>90.795 s</td><td>7.34%</td><td>6,143</td><td>$28.2257</td></tr><tr><td>EXP-NORMAL-WF-TS</td><td>Normal</td><td>WorstFit</td><td>TimeShared</td><td>1,000</td><td>100.00%</td><td>583.976 s</td><td>147.279 s</td><td>0.000 s</td><td>7.37%</td><td>6,165</td><td>$28.2243</td></tr><tr><td>EXP-NORMAL-WF-SS</td><td>Normal</td><td>WorstFit</td><td>SpaceShared</td><td>1,000</td><td>100.00%</td><td>586.076 s</td><td>5.577 s</td><td>90.795 s</td><td>7.34%</td><td>6,143</td><td>$28.2257</td></tr><tr><td>EXP-HIGH-FF-TS</td><td>High</td><td>FirstFit</td><td>TimeShared</td><td>3,000</td><td>100.00%</td><td>1,796.276 s</td><td>505.107 s</td><td>0.000 s</td><td>7.49%</td><td>6,012</td><td>$88.2446</td></tr><tr><td>EXP-HIGH-FF-SS</td><td>High</td><td>FirstFit</td><td>SpaceShared</td><td>3,000</td><td>100.00%</td><td>1,728.014 s</td><td>5.808 s</td><td>306.691 s</td><td>7.79%</td><td>6,250</td><td>$88.1997</td></tr><tr><td>EXP-HIGH-BF-TS</td><td>High</td><td>BestFit</td><td>TimeShared</td><td>3,000</td><td>100.00%</td><td>1,796.276 s</td><td>505.107 s</td><td>0.000 s</td><td>7.49%</td><td>6,012</td><td>$88.2446</td></tr><tr><td>EXP-HIGH-BF-SS</td><td>High</td><td>BestFit</td><td>SpaceShared</td><td>3,000</td><td>100.00%</td><td>1,728.014 s</td><td>5.808 s</td><td>306.691 s</td><td>7.79%</td><td>6,250</td><td>$88.1997</td></tr><tr><td>EXP-HIGH-WF-TS</td><td>High</td><td>WorstFit</td><td>TimeShared</td><td>3,000</td><td>100.00%</td><td>1,796.276 s</td><td>505.107 s</td><td>0.000 s</td><td>7.49%</td><td>6,012</td><td>$88.2446</td></tr><tr><td>EXP-HIGH-WF-SS</td><td>High</td><td>WorstFit</td><td>SpaceShared</td><td>3,000</td><td>100.00%</td><td>1,728.014 s</td><td>5.808 s</td><td>306.691 s</td><td>7.79%</td><td>6,250</td><td>$88.1997</td></tr><tr><td>EXP-PEAK-FF-TS</td><td>Peak</td><td>FirstFit</td><td>TimeShared</td><td>5,000</td><td>100.00%</td><td>3,274.127 s</td><td>903.202 s</td><td>0.000 s</td><td>6.91%</td><td>5,498</td><td>$148.5313</td></tr><tr><td>EXP-PEAK-FF-SS</td><td>Peak</td><td>FirstFit</td><td>SpaceShared</td><td>5,000</td><td>100.00%</td><td>3,053.068 s</td><td>5.859 s</td><td>550.897 s</td><td>7.41%</td><td>5,896</td><td>$148.3858</td></tr><tr><td>EXP-PEAK-BF-TS</td><td>Peak</td><td>BestFit</td><td>TimeShared</td><td>5,000</td><td>100.00%</td><td>3,274.127 s</td><td>903.202 s</td><td>0.000 s</td><td>6.91%</td><td>5,498</td><td>$148.5313</td></tr><tr><td>EXP-PEAK-BF-SS</td><td>Peak</td><td>BestFit</td><td>SpaceShared</td><td>5,000</td><td>100.00%</td><td>3,053.068 s</td><td>5.859 s</td><td>550.897 s</td><td>7.41%</td><td>5,896</td><td>$148.3858</td></tr><tr><td>EXP-PEAK-WF-TS</td><td>Peak</td><td>WorstFit</td><td>TimeShared</td><td>5,000</td><td>100.00%</td><td>3,274.127 s</td><td>903.202 s</td><td>0.000 s</td><td>6.91%</td><td>5,498</td><td>$148.5313</td></tr><tr><td>EXP-PEAK-WF-SS</td><td>Peak</td><td>WorstFit</td><td>SpaceShared</td><td>5,000</td><td>100.00%</td><td>3,053.068 s</td><td>5.859 s</td><td>550.897 s</td><td>7.41%</td><td>5,896</td><td>$148.3858</td></tr></tbody></table>
+<div class="findings"><h3>Measured findings</h3><ul>
+<li><strong>Normal load:</strong> fastest makespan EXP-NORMAL-FF-TS at 583.976 s; lowest cost EXP-NORMAL-FF-TS at $28.2243; highest throughput EXP-NORMAL-FF-TS at 6,165 cloudlets/hour.</li>
+<li><strong>High load:</strong> fastest makespan EXP-HIGH-FF-SS at 1,728.014 s; lowest cost EXP-HIGH-FF-SS at $88.1997; highest throughput EXP-HIGH-FF-SS at 6,250 cloudlets/hour.</li>
+<li><strong>Peak load:</strong> fastest makespan EXP-PEAK-FF-SS at 3,053.068 s; lowest cost EXP-PEAK-FF-SS at $148.3858; highest throughput EXP-PEAK-FF-SS at 5,896 cloudlets/hour.</li>
+</ul><p class="note">A lower makespan and a lower cost can come from different configurations. The report does not collapse them into an invented single score.</p></div>
+</section>
+<section id="charts" class="page-break"><h2>8. Charts generated from measured data</h2>
+<p>All nine figures are rendered by JFreeChart directly from the same ExperimentResult objects used for the CSV files.</p>
+<figure><img src="../charts/makespan-by-policy.png" alt="makespan-by-policy.png"><figcaption>Figure 1: makespan by policy</figcaption></figure>
+<figure><img src="../charts/execution-time-by-policy.png" alt="execution-time-by-policy.png"><figcaption>Figure 2: execution time by policy</figcaption></figure>
+<figure><img src="../charts/waiting-time-by-policy.png" alt="waiting-time-by-policy.png"><figcaption>Figure 3: waiting time by policy</figcaption></figure>
+<figure><img src="../charts/cpu-utilization-by-policy.png" alt="cpu-utilization-by-policy.png"><figcaption>Figure 4: cpu utilization by policy</figcaption></figure>
+<figure><img src="../charts/throughput-by-policy.png" alt="throughput-by-policy.png"><figcaption>Figure 5: throughput by policy</figcaption></figure>
+<figure><img src="../charts/success-rate-by-policy.png" alt="success-rate-by-policy.png"><figcaption>Figure 6: success rate by policy</figcaption></figure>
+<figure><img src="../charts/total-cost-by-policy.png" alt="total-cost-by-policy.png"><figcaption>Figure 7: total cost by policy</figcaption></figure>
+<figure><img src="../charts/cost-breakdown-by-scenario.png" alt="cost-breakdown-by-scenario.png"><figcaption>Figure 8: cost breakdown by scenario</figcaption></figure>
+<figure><img src="../charts/host-utilization-by-policy.png" alt="host-utilization-by-policy.png"><figcaption>Figure 9: host utilization by policy</figcaption></figure>
+</section>
+<section id="cost" class="page-break"><h2>9. Cost analysis</h2>
+<p>The explicit cost model avoids CloudSim's own cloudlet cost field, so CPU is never double counted. Total experiment cost is the sum of VM infrastructure costs: actual CPU MI plus memory reservation, storage reservation, bandwidth transfer and platform time. The per-cloudlet CSV cost contains direct CPU and bandwidth only; VM-level memory, storage and platform charges are reported separately.</p>
+<table><thead><tr><th>Component</th><th>Illustrative rate</th></tr></thead><tbody><tr><td>CPU</td><td>$0.0000005000 per MI</td></tr><tr><td>Memory</td><td>$0.0000000025 per MB-second</td></tr><tr><td>Storage</td><td>$0.00008000 per GB-hour</td></tr><tr><td>Bandwidth</td><td>$0.00000500 per MB</td></tr><tr><td>Platform time</td><td>$0.00001000 per VM-second</td></tr></tbody></table>
+<table><thead><tr><th>Scenario</th><th>CPU</th><th>Memory</th><th>Storage</th><th>Bandwidth</th><th>Platform</th><th>Average total</th></tr></thead><tbody><tr><td>Normal</td><td>$27.5425</td><td>$0.2756</td><td>$0.0393</td><td>$0.2974</td><td>$0.0702</td><td>$28.2250</td></tr><tr><td>High</td><td>$86.1027</td><td>$0.8300</td><td>$0.1184</td><td>$0.9596</td><td>$0.2115</td><td>$88.2222</td></tr><tr><td>Peak</td><td>$144.7449</td><td>$1.4902</td><td>$0.2126</td><td>$1.6312</td><td>$0.3796</td><td>$148.4585</td></tr></tbody></table>
+<p class="warning"><strong>Cost disclaimer.</strong> These rates are illustrative and configurable in <code>config/application.properties</code>. They are not a cloud provider's published prices. The report makes no claim that the simulated invoice matches a commercial bill.</p>
+</section>
+<section id="diagrams" class="page-break"><h2>10. Architecture and method diagrams</h2>
+<p>Six editable Draw.io files are delivered with SVG and PNG previews. The previews are rendered from the same model used to write the editable source.</p>
+<figure><img src="../diagrams/company-organization.png" alt="CyberAgent Technologies Organisation"><figcaption>Diagram: CyberAgent Technologies Organisation &middot; <code>company-organization.drawio</code></figcaption></figure>
+<figure><img src="../diagrams/network-topology.png" alt="CyberAgent 14-Node Logical Network Topology"><figcaption>Diagram: CyberAgent 14-Node Logical Network Topology &middot; <code>network-topology.drawio</code></figcaption></figure>
+<figure><img src="../diagrams/datacenter-architecture.png" alt="Datacenter, Host and Virtual Resource Architecture"><figcaption>Diagram: Datacenter, Host and Virtual Resource Architecture &middot; <code>datacenter-architecture.drawio</code></figcaption></figure>
+<figure><img src="../diagrams/vm-placement.png" alt="Measured VM-to-Host Placement"><figcaption>Diagram: Measured VM-to-Host Placement &middot; <code>vm-placement.drawio</code></figcaption></figure>
+<figure><img src="../diagrams/scheduling-workflow.png" alt="Scheduling and Measurement Workflow"><figcaption>Diagram: Scheduling and Measurement Workflow &middot; <code>scheduling-workflow.drawio</code></figcaption></figure>
+<figure><img src="../diagrams/experiment-methodology.png" alt="Experiment Matrix and Evidence Chain"><figcaption>Diagram: Experiment Matrix and Evidence Chain &middot; <code>experiment-methodology.drawio</code></figcaption></figure>
+</section>
+<section id="validation"><h2>11. Validation evidence</h2>
+<ul class="checks">
+<li>18 unique experiment identifiers were executed.</li>
+<li>54,000 cloudlet result rows were exported across the three scenario files.</li>
+<li>216 VM placement rows were recorded (12 VMs per experiment).</li>
+<li>Successful cloudlets: 54,000; failed: 0; measured success rate: 100.00%.</li>
+<li>Nine charts and six editable diagrams were produced from the same run.</li>
+<li>Configuration validation enforces 50 employees, 8 departments, 14 network nodes, 14 links, 4 hosts, 12 VMs, 72 vCPUs and 184 GB VM RAM.</li>
+</ul>
+</section>
+<section id="limitations"><h2>12. Limitations and honest assumptions</h2>
+<ul>
+<li>The cost rates are illustrative model parameters, not provider quotes.</li>
+<li>The logical 14-node network is not a packet-perfect replica of a production network. BRITE supplies configured delays; CloudSim's switch fabric supplies internal network behaviour.</li>
+<li>CloudSim Plus VMs are not SimEntity objects in version 8.0.0; service nodes are represented by real topology endpoints and VM placement is recorded separately.</li>
+<li>The model does not simulate dynamic autoscaling, live VM migration, hardware failure, packet loss or real Internet routing.</li>
+<li>The workload is generated from declared department profiles and a fixed seed. It is representative of the supplied model, not a capture of production traffic.</li>
+<li>The brief's eight-department requirement and its nine-row headcount table are reconciled by treating the Executive Management unit as a separate office.</li>
+</ul>
+</section>
+<section id="reproduce"><h2>13. Reproduction</h2>
+<pre>mvn clean test
+mvn -DskipTests package
+java -jar target/cyberagent-cloudsim-1.0.0.jar</pre>
+<p>The application regenerates the CSV files, charts, diagrams, HTML reports and PDFs. The simulation seed is fixed at 20261130.</p>
+</section>
+<section id="appendix"><h2>Appendix: experiment identifiers</h2>
+<table><thead><tr><th>Experiment</th><th>Scenario</th><th>Allocation</th><th>Scheduler</th></tr></thead><tbody><tr><td>EXP-NORMAL-FF-TS</td><td>normal</td><td>FirstFit</td><td>TimeShared</td></tr><tr><td>EXP-NORMAL-FF-SS</td><td>normal</td><td>FirstFit</td><td>SpaceShared</td></tr><tr><td>EXP-NORMAL-BF-TS</td><td>normal</td><td>BestFit</td><td>TimeShared</td></tr><tr><td>EXP-NORMAL-BF-SS</td><td>normal</td><td>BestFit</td><td>SpaceShared</td></tr><tr><td>EXP-NORMAL-WF-TS</td><td>normal</td><td>WorstFit</td><td>TimeShared</td></tr><tr><td>EXP-NORMAL-WF-SS</td><td>normal</td><td>WorstFit</td><td>SpaceShared</td></tr><tr><td>EXP-HIGH-FF-TS</td><td>high</td><td>FirstFit</td><td>TimeShared</td></tr><tr><td>EXP-HIGH-FF-SS</td><td>high</td><td>FirstFit</td><td>SpaceShared</td></tr><tr><td>EXP-HIGH-BF-TS</td><td>high</td><td>BestFit</td><td>TimeShared</td></tr><tr><td>EXP-HIGH-BF-SS</td><td>high</td><td>BestFit</td><td>SpaceShared</td></tr><tr><td>EXP-HIGH-WF-TS</td><td>high</td><td>WorstFit</td><td>TimeShared</td></tr><tr><td>EXP-HIGH-WF-SS</td><td>high</td><td>WorstFit</td><td>SpaceShared</td></tr><tr><td>EXP-PEAK-FF-TS</td><td>peak</td><td>FirstFit</td><td>TimeShared</td></tr><tr><td>EXP-PEAK-FF-SS</td><td>peak</td><td>FirstFit</td><td>SpaceShared</td></tr><tr><td>EXP-PEAK-BF-TS</td><td>peak</td><td>BestFit</td><td>TimeShared</td></tr><tr><td>EXP-PEAK-BF-SS</td><td>peak</td><td>BestFit</td><td>SpaceShared</td></tr><tr><td>EXP-PEAK-WF-TS</td><td>peak</td><td>WorstFit</td><td>TimeShared</td></tr><tr><td>EXP-PEAK-WF-SS</td><td>peak</td><td>WorstFit</td><td>SpaceShared</td></tr></tbody></table>
+</section>
+<footer>Generated by the CyberAgent CloudSim evidence pipeline. Values are measured simulation outputs; no chart, table or metric is hand-entered.</footer>
+</body></html>

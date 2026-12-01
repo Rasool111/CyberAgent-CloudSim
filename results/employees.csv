@@ -1,0 +1,51 @@
+EmployeeId,EmployeeCode,DisplayName,UnitId,Role
+1,EMP-001,CyberAgent emp-001,D01,Chief Executive Officer
+2,EMP-002,CyberAgent emp-002,D02,Software Engineering Team Member
+3,EMP-003,CyberAgent emp-003,D02,Software Engineering Team Member
+4,EMP-004,CyberAgent emp-004,D02,Software Engineering Team Member
+5,EMP-005,CyberAgent emp-005,D02,Software Engineering Team Member
+6,EMP-006,CyberAgent emp-006,D02,Software Engineering Team Member
+7,EMP-007,CyberAgent emp-007,D02,Software Engineering Team Member
+8,EMP-008,CyberAgent emp-008,D02,Software Engineering Team Member
+9,EMP-009,CyberAgent emp-009,D02,Software Engineering Team Member
+10,EMP-010,CyberAgent emp-010,D02,Software Engineering Team Member
+11,EMP-011,CyberAgent emp-011,D02,Software Engineering Team Member
+12,EMP-012,CyberAgent emp-012,D02,Software Engineering Team Member
+13,EMP-013,CyberAgent emp-013,D02,Software Engineering Team Member
+14,EMP-014,CyberAgent emp-014,D02,Software Engineering Team Member
+15,EMP-015,CyberAgent emp-015,D02,Software Engineering Team Member
+16,EMP-016,CyberAgent emp-016,D03,Cloud & DevOps Team Member
+17,EMP-017,CyberAgent emp-017,D03,Cloud & DevOps Team Member
+18,EMP-018,CyberAgent emp-018,D03,Cloud & DevOps Team Member
+19,EMP-019,CyberAgent emp-019,D03,Cloud & DevOps Team Member
+20,EMP-020,CyberAgent emp-020,D03,Cloud & DevOps Team Member
+21,EMP-021,CyberAgent emp-021,D04,Cybersecurity Team Member
+22,EMP-022,CyberAgent emp-022,D04,Cybersecurity Team Member
+23,EMP-023,CyberAgent emp-023,D04,Cybersecurity Team Member
+24,EMP-024,CyberAgent emp-024,D04,Cybersecurity Team Member
+25,EMP-025,CyberAgent emp-025,D04,Cybersecurity Team Member
+26,EMP-026,CyberAgent emp-026,D05,QA & Testing Team Member
+27,EMP-027,CyberAgent emp-027,D05,QA & Testing Team Member
+28,EMP-028,CyberAgent emp-028,D05,QA & Testing Team Member
+29,EMP-029,CyberAgent emp-029,D05,QA & Testing Team Member
+30,EMP-030,CyberAgent emp-030,D05,QA & Testing Team Member
+31,EMP-031,CyberAgent emp-031,D05,QA & Testing Team Member
+32,EMP-032,CyberAgent emp-032,D06,UI/UX Design Team Member
+33,EMP-033,CyberAgent emp-033,D06,UI/UX Design Team Member
+34,EMP-034,CyberAgent emp-034,D06,UI/UX Design Team Member
+35,EMP-035,CyberAgent emp-035,D06,UI/UX Design Team Member
+36,EMP-036,CyberAgent emp-036,D07,AI & Data Team Member
+37,EMP-037,CyberAgent emp-037,D07,AI & Data Team Member
+38,EMP-038,CyberAgent emp-038,D07,AI & Data Team Member
+39,EMP-039,CyberAgent emp-039,D07,AI & Data Team Member
+40,EMP-040,CyberAgent emp-040,D08,Sales & Marketing Team Member
+41,EMP-041,CyberAgent emp-041,D08,Sales & Marketing Team Member
+42,EMP-042,CyberAgent emp-042,D08,Sales & Marketing Team Member
+43,EMP-043,CyberAgent emp-043,D08,Sales & Marketing Team Member
+44,EMP-044,CyberAgent emp-044,D08,Sales & Marketing Team Member
+45,EMP-045,CyberAgent emp-045,D08,Sales & Marketing Team Member
+46,EMP-046,CyberAgent emp-046,D09,HR Finance & Administration Team Member
+47,EMP-047,CyberAgent emp-047,D09,HR Finance & Administration Team Member
+48,EMP-048,CyberAgent emp-048,D09,HR Finance & Administration Team Member
+49,EMP-049,CyberAgent emp-049,D09,HR Finance & Administration Team Member
+50,EMP-050,CyberAgent emp-050,D09,HR Finance & Administration Team Member

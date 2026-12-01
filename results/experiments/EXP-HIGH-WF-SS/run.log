@@ -1,0 +1,11 @@
+Experiment: EXP-HIGH-WF-SS
+Scenario: high
+Allocation policy: WorstFit
+Scheduling policy: SpaceShared
+Cloudlets: 3000 total, 3000 completed, 0 failed
+Makespan seconds: 1728.014400
+Average execution seconds: 5.807799
+Average waiting seconds: 306.691432
+CPU utilization percent: 7.7856
+Total cost USD: 88.199711699
+Broker-to-datacenter network delay ms: 24.500000

@@ -1,0 +1,11 @@
+Experiment: EXP-NORMAL-WF-TS
+Scenario: normal
+Allocation policy: WorstFit
+Scheduling policy: TimeShared
+Cloudlets: 1000 total, 1000 completed, 0 failed
+Makespan seconds: 583.975500
+Average execution seconds: 147.279109
+Average waiting seconds: 0.000000
+CPU utilization percent: 7.3693
+Total cost USD: 28.224305033
+Broker-to-datacenter network delay ms: 24.500000

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B6573"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.18"/></filter></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="56" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#1F4E79">CyberAgent 14-Node Logical Network Topology</text>
+<line x1="800.0" y1="133.0" x2="800.0" y2="237.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736.0" y="165.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="800.0" y="182.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">100.0 Mbps / 20 ms</text>
+<line x1="800.0" y1="237.0" x2="800.0" y2="332.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736.0" y="264.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="800.0" y="281.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">1000.0 Mbps / 2 ms</text>
+<line x1="800.0" y1="332.0" x2="800.0" y2="427.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736.0" y="359.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="800.0" y="376.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">1000.0 Mbps / 1 ms</text>
+<line x1="800.0" y1="427.0" x2="540.0" y2="532.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="606.0" y="459.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="670.0" y="476.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="800.0" y1="427.0" x2="1070.0" y2="532.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="871.0" y="459.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="935.0" y="476.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="540.0" y1="532.0" x2="540.0" y2="642.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="476.0" y="567.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="540.0" y="584.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="540.0" y1="642.0" x2="335.0" y2="752.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="373.5" y="677.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="437.5" y="694.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 1 ms</text>
+<line x1="540.0" y1="642.0" x2="605.0" y2="752.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="508.5" y="677.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="572.5" y="694.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 1 ms</text>
+<line x1="1070.0" y1="532.0" x2="875.0" y2="752.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="908.5" y="622.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="972.5" y="639.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="1070.0" y1="532.0" x2="1145.0" y2="752.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1043.5" y="622.0" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1107.5" y="639.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="1070.0" y1="532.0" x2="335.0" y2="857.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="638.5" y="674.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="702.5" y="691.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="1070.0" y1="532.0" x2="605.0" y2="857.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="773.5" y="674.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="837.5" y="691.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="1070.0" y1="532.0" x2="875.0" y2="857.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="908.5" y="674.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="972.5" y="691.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<line x1="1070.0" y1="532.0" x2="1145.0" y2="857.0" stroke="#5B6573" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1043.5" y="674.5" width="128" height="22" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1107.5" y="691.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#3B4552">10000.0 Mbps / 0.5 ms</text>
+<rect x="610" y="100" width="380" height="66" rx="10" fill="#F2F2F2" stroke="#7F7F7F" stroke-width="2" filter="url(#shadow)"/>
+<text x="800.0" y="123" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Internet</text>
+<text x="800.0" y="143" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">External endpoint (not one of the 14 logical nodes)</text>
+<rect x="700" y="205" width="200" height="64" rx="10" fill="#9DC3E6" stroke="#1F4E79" stroke-width="2" filter="url(#shadow)"/>
+<text x="800.0" y="227" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">R1</text>
+<text x="800.0" y="247" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Edge Router</text>
+<rect x="700" y="300" width="200" height="64" rx="10" fill="#F4B183" stroke="#843A0B" stroke-width="2" filter="url(#shadow)"/>
+<text x="800.0" y="322" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">FW1</text>
+<text x="800.0" y="342" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Perimeter Firewall</text>
+<rect x="700" y="395" width="200" height="64" rx="10" fill="#A9D18E" stroke="#375623" stroke-width="2" filter="url(#shadow)"/>
+<text x="800.0" y="417" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">SW-Core</text>
+<text x="800.0" y="437" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Core Switch</text>
+<rect x="440" y="500" width="200" height="64" rx="10" fill="#A9D18E" stroke="#375623" stroke-width="2" filter="url(#shadow)"/>
+<text x="540.0" y="522" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">SW-DMZ</text>
+<text x="540.0" y="542" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">DMZ Switch</text>
+<rect x="960" y="500" width="220" height="64" rx="10" fill="#A9D18E" stroke="#375623" stroke-width="2" filter="url(#shadow)"/>
+<text x="1070.0" y="522" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">SW-LAN</text>
+<text x="1070.0" y="542" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Internal LAN Switch</text>
+<rect x="440" y="610" width="200" height="64" rx="10" fill="#FFD966" stroke="#7F6000" stroke-width="2" filter="url(#shadow)"/>
+<text x="540.0" y="632" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">LB1</text>
+<text x="540.0" y="652" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Load Balancer</text>
+<rect x="230" y="720" width="210" height="64" rx="10" fill="#9DC3E6" stroke="#1F4E79" stroke-width="2" filter="url(#shadow)"/>
+<text x="335.0" y="742" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">WEB1</text>
+<text x="335.0" y="762" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Web Server 1</text>
+<rect x="500" y="720" width="210" height="64" rx="10" fill="#9DC3E6" stroke="#1F4E79" stroke-width="2" filter="url(#shadow)"/>
+<text x="605.0" y="742" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">WEB2</text>
+<text x="605.0" y="762" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Web Server 2</text>
+<rect x="770" y="720" width="210" height="64" rx="10" fill="#9DC3E6" stroke="#1F4E79" stroke-width="2" filter="url(#shadow)"/>
+<text x="875.0" y="742" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">API1</text>
+<text x="875.0" y="762" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">API Server 1</text>
+<rect x="1040" y="720" width="210" height="64" rx="10" fill="#9DC3E6" stroke="#1F4E79" stroke-width="2" filter="url(#shadow)"/>
+<text x="1145.0" y="742" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">API2</text>
+<text x="1145.0" y="762" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">API Server 2</text>
+<rect x="230" y="825" width="210" height="64" rx="10" fill="#D9E2F3" stroke="#2F5597" stroke-width="2" filter="url(#shadow)"/>
+<text x="335.0" y="847" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">DB1</text>
+<text x="335.0" y="867" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Primary Database</text>
+<rect x="500" y="825" width="210" height="64" rx="10" fill="#D9E2F3" stroke="#2F5597" stroke-width="2" filter="url(#shadow)"/>
+<text x="605.0" y="847" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">DB2</text>
+<text x="605.0" y="867" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Database Replica</text>
+<rect x="770" y="825" width="210" height="64" rx="10" fill="#D9E2F3" stroke="#2F5597" stroke-width="2" filter="url(#shadow)"/>
+<text x="875.0" y="847" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">ST1</text>
+<text x="875.0" y="867" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Storage Server</text>
+<rect x="1040" y="825" width="210" height="64" rx="10" fill="#D9E2F3" stroke="#2F5597" stroke-width="2" filter="url(#shadow)"/>
+<text x="1145.0" y="847" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">MON1</text>
+<text x="1145.0" y="867" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="normal" fill="#ffffff">Monitoring and CI</text>
+<text x="40" y="982" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#666666">Generated from project configuration and measured CloudSim Plus 8.0.0 results</text>
+</svg>

@@ -1,0 +1,217 @@
+ExperimentId,Scenario,AllocationPolicy,SchedulingPolicy,VMId,VMName,VMRole,HostId,PEs,RAM_MB,TotalMIPS
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-FF-TS,normal,FirstFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-FF-SS,normal,FirstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-BF-TS,normal,BestFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-BF-SS,normal,BestFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-WF-TS,normal,WorstFit,TimeShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-NORMAL-WF-SS,normal,WorstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-FF-TS,high,FirstFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-FF-SS,high,FirstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-BF-TS,high,BestFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-BF-SS,high,BestFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-WF-TS,high,WorstFit,TimeShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-HIGH-WF-SS,high,WorstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-FF-TS,peak,FirstFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-FF-SS,peak,FirstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-BF-TS,peak,BestFit,TimeShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,2,Web Server 2,WEB,0,4,8192,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,3,API Server 1,API,0,8,16384,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,4,API Server 2,API,0,8,16384,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,7,CI/CD Server,CICD,1,8,16384,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,8,Build Server,BUILD,1,8,16384,80000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,9,Monitoring,MONITORING,1,4,8192,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-BF-SS,peak,BestFit,SpaceShared,12,QA Automation,QA_AUTOMATION,2,4,8192,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-WF-TS,peak,WorstFit,TimeShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,1,Web Server 1,WEB,0,4,8192,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,2,Web Server 2,WEB,1,4,8192,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,3,API Server 1,API,2,8,16384,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,4,API Server 2,API,3,8,16384,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,5,Database Primary,DB_PRIMARY,0,8,32768,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,6,Database Replica,DB_REPLICA,1,8,32768,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,7,CI/CD Server,CICD,2,8,16384,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,8,Build Server,BUILD,3,8,16384,80000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,9,Monitoring,MONITORING,0,4,8192,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,10,Storage Server,STORAGE,1,4,16384,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,11,QA Testing,QA,2,4,8192,40000.00
+EXP-PEAK-WF-SS,peak,WorstFit,SpaceShared,12,QA Automation,QA_AUTOMATION,3,4,8192,40000.00

@@ -1,0 +1,13 @@
+CyberAgent CloudSim delivery pipeline
+Generated: 2026-12-01T12:51:10.745865662Z
+Artifacts: 83
+Charts: 9
+Diagrams: 6
+English report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.html
+Arabic report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.html
+English PDF: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.pdf
+Arabic PDF: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.pdf
+PDF note: Rendered with /usr/bin/google-chrome
+
+Every performance and cost value in these artifacts came from a measured
+CloudSim Plus 8.0.0 experiment. The artifact manifest records SHA-256 hashes.
