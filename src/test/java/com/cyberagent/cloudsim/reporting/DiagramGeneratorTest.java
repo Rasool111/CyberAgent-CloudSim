@@ -21,12 +21,12 @@ class DiagramGeneratorTest {
     Path tempDir;
 
     @Test
-    void writesSixEditableDiagramsWithSvgAndPngPreviews() throws Exception {
+    void writesEveryEditableDiagramWithSvgAndPngPreviews() throws Exception {
         final AppConfig config = ConfigLoader.loadDefault();
         final List<DiagramGenerator.DiagramOutput> diagrams =
                 new DiagramGenerator().generateAll(config, TestFixtures.sampleResults(), tempDir);
 
-        assertEquals(6, diagrams.size());
+        assertEquals(9, diagrams.size());
         final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         for (DiagramGenerator.DiagramOutput output : diagrams) {
             assertTrue(Files.isRegularFile(output.drawio()), () -> "Missing drawio: " + output.drawio());
@@ -53,5 +53,14 @@ class DiagramGeneratorTest {
         final String placementDrawio = Files.readString(placement.drawio());
         assertTrue(placementDrawio.contains("Web Server 1"));
         assertTrue(placementDrawio.contains("QA Automation"));
+
+        final DiagramGenerator.DiagramOutput dataPlane = diagrams.stream()
+                .filter(d -> d.name().equals("network-two-plane")).findFirst().orElseThrow();
+        final String dataPlaneDrawio = Files.readString(dataPlane.drawio());
+        assertTrue(dataPlaneDrawio.contains("BRITE"));
+        assertTrue(dataPlaneDrawio.contains("NetworkCloudlets"));
+
+        assertTrue(diagrams.stream().anyMatch(d -> d.name().equals("baseline-vs-optimized")));
+        assertTrue(diagrams.stream().anyMatch(d -> d.name().equals("vm-configuration-comparison")));
     }
 }

@@ -22,7 +22,6 @@ public final class HostFactory {
             }
             final NetworkHost host = new NetworkHost(config.ramMb(), config.bwMbps(), config.storageMb(), pes);
             host.setVmScheduler(new VmSchedulerTimeShared());
-            host.setStateHistoryEnabled(true);
             host.enableUtilizationStats();
             hosts.add(host);
         }

@@ -52,6 +52,10 @@ class ConfigLoaderTest {
         assertTrue(config.costRates().vmPlatformPerSecond() > 0);
         assertEquals("USD", config.currency());
         assertFalse(config.industry().isBlank());
+        assertTrue(config.companyType().contains("Cloud-native"));
+        assertTrue(config.businessModel().contains("SaaS"));
+        assertTrue(config.teams().contains("8"));
+        assertTrue(config.services().contains("API"));
     }
 
     @Test

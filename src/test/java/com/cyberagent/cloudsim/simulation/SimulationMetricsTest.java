@@ -3,15 +3,20 @@ package com.cyberagent.cloudsim.simulation;
 import com.cyberagent.cloudsim.config.AppConfig;
 import com.cyberagent.cloudsim.config.ConfigLoader;
 import com.cyberagent.cloudsim.config.ScenarioConfig;
+import com.cyberagent.cloudsim.config.VmConfig;
 import com.cyberagent.cloudsim.metrics.CloudletResult;
 import com.cyberagent.cloudsim.metrics.ExperimentDefinition;
 import com.cyberagent.cloudsim.metrics.ExperimentResult;
 import com.cyberagent.cloudsim.scheduling.AllocationPolicyType;
 import com.cyberagent.cloudsim.scheduling.SchedulingPolicyType;
 import com.cyberagent.cloudsim.workloads.CloudletGenerator;
+import com.cyberagent.cloudsim.workloads.WorkloadSpec;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -32,7 +37,9 @@ class SimulationMetricsTest {
 
         assertEquals(120, metrics.totalCloudlets());
         assertEquals(120, result.cloudlets().size());
-        assertTrue(result.cloudlets().stream().allMatch(c -> c.status().equals("SUCCESS")));
+        assertTrue(result.cloudlets().stream().allMatch(c -> c.status().equals("SUCCESS")),
+                result.cloudlets().stream().filter(c -> !c.status().equals("SUCCESS"))
+                        .limit(10).map(c -> c.cloudletId() + ":" + c.status()).toList().toString());
         assertEquals(120, metrics.completedCloudlets());
         assertEquals(0, metrics.failedCloudlets());
         assertEquals(100.0, metrics.successRatePercent(), 1e-9);
@@ -72,5 +79,37 @@ class SimulationMetricsTest {
         assertTrue(metrics.totalCostUsd() > directCost, "infrastructure reservations must be included");
         assertFalse(Double.isNaN(metrics.totalCostUsd()));
         assertFalse(Double.isInfinite(metrics.totalCostUsd()));
+    }
+
+    @Test
+    void usesTotalMiForMultiPeCpuCostAndUtilization() {
+        final AppConfig config = ConfigLoader.loadDefault();
+        final var scenario = new CloudletGenerator(config)
+                .generate(new ScenarioConfig("normal", "MultiPE", 25, 120));
+        final ExperimentDefinition definition = new ExperimentDefinition(
+                "normal", "MultiPE", AllocationPolicyType.FIRST_FIT, SchedulingPolicyType.TIME_SHARED);
+
+        final ExperimentResult result = new SimulationRunner(config).run(definition, scenario);
+        final Map<Integer, Long> vmMips = config.vms().stream().collect(Collectors.toMap(
+                VmConfig::vmId, vm -> (long) vm.pes() * vm.mipsPerPe()));
+        final Map<Long, WorkloadSpec> specs = scenario.requests().stream().collect(Collectors.toMap(
+                WorkloadSpec::id, Function.identity()));
+
+        assertTrue(result.cloudlets().stream().anyMatch(c -> specs.get(c.cloudletId()).pes() > 1));
+
+        final long expectedTotalMi = result.cloudlets().stream()
+                .mapToLong(c -> specs.get(c.cloudletId()).lengthMi() * specs.get(c.cloudletId()).pes())
+                .sum();
+        assertEquals(expectedTotalMi * config.costRates().cpuPerMi(),
+                result.costBreakdown().cpuCost(), 1e-9);
+
+        for (CloudletResult cloudlet : result.cloudlets()) {
+            final WorkloadSpec spec = specs.get(cloudlet.cloudletId());
+            final double capacity = vmMips.get((int) cloudlet.vmId());
+            final double expected = Math.min(100.0,
+                    (spec.lengthMi() * (double) spec.pes() / cloudlet.executionTime())
+                            / capacity * 100.0);
+            assertEquals(expected, cloudlet.cpuUtilizationPercent(), 1e-6);
+        }
     }
 }

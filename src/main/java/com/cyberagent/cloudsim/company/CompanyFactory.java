@@ -35,6 +35,10 @@ public final class CompanyFactory {
                 config.companyName(),
                 config.companyShortName(),
                 config.industry(),
+                config.companyType(),
+                config.businessModel(),
+                config.teams(),
+                config.services(),
                 config.slogan(),
                 List.copyOf(units));
     }

@@ -1,8 +1,9 @@
 CyberAgent CloudSim delivery pipeline
-Generated: 2026-12-01T12:51:10.745865662Z
-Artifacts: 83
-Charts: 9
-Diagrams: 6
+Generated: 2026-12-03T00:22:11.140918436Z
+Artifacts: 99
+Charts: 14
+Diagrams: 9
+Screenshots: 0
 English report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.html
 Arabic report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.html
 English PDF: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.pdf

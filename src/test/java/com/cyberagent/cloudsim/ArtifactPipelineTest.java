@@ -33,11 +33,12 @@ class ArtifactPipelineTest {
 
         for (String csv : List.of("normal-load.csv", "high-load.csv", "peak-load.csv",
                 "performance-comparison.csv", "cost-comparison.csv", "host-utilization.csv",
-                "vm-placement.csv", "all-cloudlet-results.csv", "cost-per-vm.csv")) {
+                "vm-placement.csv", "all-cloudlet-results.csv", "cost-per-vm.csv",
+                "baseline-vs-optimized.csv", "vm-configuration-comparison.csv")) {
             assertTrue(Files.isRegularFile(tempDir.resolve(csv)), () -> "Missing CSV: " + csv);
         }
-        assertEquals(9, manifest.charts().size());
-        assertEquals(6, manifest.diagrams().size());
+        assertEquals(14, manifest.charts().size());
+        assertEquals(9, manifest.diagrams().size());
         assertTrue(Files.isRegularFile(manifest.englishHtml()));
         assertTrue(Files.isRegularFile(manifest.arabicHtml()));
         assertTrue(Files.isRegularFile(tempDir.resolve("artifact-manifest.json")));

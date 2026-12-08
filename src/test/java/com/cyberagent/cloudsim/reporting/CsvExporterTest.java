@@ -41,9 +41,11 @@ class CsvExporterTest {
         assertEquals(61, cloudlets.size());
         assertEquals(List.of("CloudletId", "VMId", "HostId", "StartTime", "FinishTime",
                 "ExecutionTime", "Cost", "Status"), cloudlets.get(0).subList(0, 8));
-        assertEquals(16, cloudlets.get(0).size());
+        assertEquals(17, cloudlets.get(0).size());
+        assertEquals("CostSemantics", cloudlets.get(0).get(16));
         for (List<String> row : cloudlets.subList(1, cloudlets.size())) {
-            assertEquals(16, row.size());
+            assertEquals(17, row.size());
+            assertEquals("DIRECT_CPU_BANDWIDTH_USD", row.get(16));
             assertFalse(row.get(0).isBlank());
             assertTrue(Long.parseLong(row.get(1)) > 0);
             assertTrue(Long.parseLong(row.get(2)) >= 0);

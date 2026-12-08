@@ -27,17 +27,22 @@ Status is **Met** unless an explicit documented exception or clarification is re
 | 21 | Cost: CPU, memory, storage, bandwidth, platform per second | Explicit calculator; no `Cloudlet.getCost()` double counting | `src/main/java/.../cost/CostCalculator.java`; `results/cost-comparison.csv` | Met |
 | 22 | Cost values presented as configurable illustrations | Disclaimer in README, reports and results README | `README.md`; `results/README.md`; `results/reports/*.html` | Met |
 | 23 | Required cloudlet CSV fields | Exact first eight columns in all cloudlet CSVs | `results/all-cloudlet-results.csv`; `scripts/validate_delivery.py` | Met |
-| 24 | Seven required output CSVs | All seven exist with measured rows | `results/*.csv` | Met |
-| 25 | Charts from real results | 9 PNGs generated from `ExperimentResult`; empty results rejected | `results/charts/`; `ChartGeneratorTest` | Met |
-| 26 | Draw.io architecture/roadmap/network/placement diagrams | 6 editable `.drawio` diagrams plus SVG/PNG previews | `results/diagrams/` | Met |
+| 24 | Required output CSVs | All required CSVs exist with measured rows, including `baseline-vs-optimized.csv` and `vm-configuration-comparison.csv` | `results/*.csv`; `scripts/validate_delivery.py` | Met |
+| 25 | Charts from real results | 14 PNGs generated from `ExperimentResult`; empty results rejected | `results/charts/`; `ChartGeneratorTest` | Met |
+| 26 | Draw.io architecture/roadmap/network/placement diagrams | 9 editable `.drawio` diagrams plus SVG/PNG previews, including two-plane network, baseline-vs-optimized and VM comparison | `results/diagrams/` | Met |
 | 27 | English report with 18 experiments | HTML + PDF report contains all IDs | `results/reports/*EN.*` | Met |
 | 28 | Arabic report | RTL Arabic HTML + PDF with Arabic fonts and extracted Arabic text | `results/reports/*AR.*` | Met |
-| 29 | Tests | 29 JUnit tests pass | `mvn -q test` output in `docs/FINAL_VALIDATION_REPORT.md` | Met |
+| 29 | Tests | 40 JUnit tests pass | `mvn test` output in `docs/FINAL_VALIDATION_REPORT.md` | Met |
 | 30 | Reproducibility | Seed 20261130 and config validation | `config/application.properties`; `ConfigLoader` | Met |
-| 31 | No fabricated results | Rows/charts/reports derived from simulation/config; validation script checks counts | `src/main/java/.../reporting/`; `scripts/validate_delivery.py` | Met |
-| 32 | CyberAgent source PDF | No CyberAgent-specific PDF was available; the supplied master prompt is authoritative | `docs/REPORT_SOURCE_GAP.md` | Documented gap |
+| 31 | No fabricated results | Rows/charts/reports derived from simulation/config; validation script checks counts and screenshot provenance | `src/main/java/.../reporting/`; `scripts/validate_delivery.py`; `screenshots/README.md` | Met |
+| 32 | CyberAgent source baseline | No external CyberAgent-specific PDF was supplied; the project configuration and brief serve as the authoritative baseline | `config/application.properties`; `docs/ARCHITECTURE.md` | Documented scope |
+| 33 | Baseline versus optimized comparison | Fixed FirstFit+TimeShared baseline and measured best per scenario, with delta CSV, charts and report section | `results/baseline-vs-optimized.csv`; `ComparisonGenerator`; `results/reports/*.html` | Met |
+| 34 | VM configuration comparison and cheapest VM | 12 measured VM configurations, reservation cost/hour, value ranks and explicit cheapest/reservation statement | `results/vm-configuration-comparison.csv`; `VmConfigurationComparison`; `results/reports/*.html` | Met |
+| 35 | Company type, business model, teams and services | First-class configured fields plus 8 departments and executive office; shown in EN/AR reports | `config/application.properties`; `Company`; `results/departments.csv`; reports | Met |
+| 36 | Result screenshots | Six genuine captures of CLI, completion, validation and report views, embedded in both reports | `screenshots/`; `results/reports/screenshots/` | Met |
+| 37 | Final conclusion | English `15. Conclusion` and Arabic `15. الخلاصة` with measured findings and recommendations | `results/reports/*.html`; `results/reports/*.pdf` | Met |
 
 ## Notes
 
 - VM RAM is 187,904 MB. The requirement's “184 GB” is treated as a rounded GiB figure; the exact configured value is preserved and used in all calculations.
-- FirstFit and BestFit produced identical VM placements for this VM ordering. WorstFit produced a different spread, but measured performance values were unchanged because the host CPU capacity and cloudlet-to-VM bindings dominate. No artificial difference is claimed.
+- FirstFit and BestFit produced identical VM placements for this VM ordering. WorstFit produced a different spread; the actual measured makespan/cost differences are reported from the final CSVs rather than assumed. No artificial difference is claimed.

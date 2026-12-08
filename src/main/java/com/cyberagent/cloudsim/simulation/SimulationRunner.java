@@ -13,12 +13,11 @@ import com.cyberagent.cloudsim.network.NetworkFabricFactory;
 import com.cyberagent.cloudsim.network.NetworkRuntime;
 import com.cyberagent.cloudsim.network.NetworkTopologyBuilder;
 import com.cyberagent.cloudsim.network.NetworkTopologyModel;
+import com.cyberagent.cloudsim.network.NetworkWorkloadBuilder;
 import com.cyberagent.cloudsim.scheduling.VmAllocationPolicyFactory;
 import com.cyberagent.cloudsim.workloads.WorkloadScenario;
-import com.cyberagent.cloudsim.workloads.WorkloadSpec;
 import org.cloudsimplus.brokers.DatacenterBrokerSimple;
 import org.cloudsimplus.cloudlets.Cloudlet;
-import org.cloudsimplus.cloudlets.CloudletSimple;
 import org.cloudsimplus.core.CloudSimPlus;
 import org.cloudsimplus.datacenters.network.NetworkDatacenter;
 import org.cloudsimplus.hosts.network.NetworkHost;
@@ -26,7 +25,6 @@ import org.cloudsimplus.vms.network.NetworkVm;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -66,7 +64,7 @@ public final class SimulationRunner {
         final DatacenterBrokerSimple broker = new DatacenterBrokerSimple(simulation, "CyberAgentBroker-" + definition.experimentId());
         broker.setShutdownWhenIdle(true);
 
-        final NetworkFabric fabric = NetworkFabricFactory.create(simulation, datacenter, hosts);
+        final NetworkFabric fabric = NetworkFabricFactory.create(simulation, datacenter, hosts, topologyModel);
         final NetworkRuntime network = NetworkTopologyBuilder.build(
                 simulation, datacenter, broker, fabric, vms, topologyModel);
 
@@ -75,16 +73,10 @@ public final class SimulationRunner {
             vm.addOnHostAllocationListener(info -> hostByVm.put((int) vm.getId(), info.getHost().getId()));
         }
 
+        final List<Cloudlet> cloudlets = NetworkWorkloadBuilder.build(scenario, catalog);
         broker.submitVmList(vms);
-
-        final List<Cloudlet> cloudlets = new ArrayList<>(scenario.requests().size());
-        for (WorkloadSpec spec : scenario.requests()) {
-            final Cloudlet cloudlet = new CloudletSimple(spec.id(), spec.lengthMi(), spec.pes())
-                    .setFileSize(spec.inputMb())
-                    .setOutputSize(spec.outputMb());
-            final NetworkVm vm = catalog.nextForRole(spec.targetRole());
-            broker.bindCloudletToVm(cloudlet, vm);
-            cloudlets.add(cloudlet);
+        for (Cloudlet cloudlet : cloudlets) {
+            broker.bindCloudletToVm(cloudlet, cloudlet.getVm());
         }
         broker.submitCloudletList(cloudlets);
 

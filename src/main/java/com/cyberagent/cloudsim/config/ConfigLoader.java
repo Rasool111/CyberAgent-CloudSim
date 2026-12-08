@@ -82,6 +82,10 @@ public final class ConfigLoader {
                 p.getProperty("company.name", "CyberAgent Technologies").trim(),
                 p.getProperty("company.shortName", "CyberAgent").trim(),
                 p.getProperty("company.industry", "").trim(),
+                required(p, "company.type"),
+                required(p, "company.businessModel"),
+                required(p, "company.teams"),
+                required(p, "company.services"),
                 intProp(p, "company.employees"),
                 intProp(p, "company.departments"),
                 p.getProperty("company.slogan", "").trim(),
@@ -217,6 +221,10 @@ public final class ConfigLoader {
     }
 
     static void validate(final AppConfig config) {
+        if (config.companyType().isBlank() || config.businessModel().isBlank()
+                || config.teams().isBlank() || config.services().isBlank()) {
+            throw new ConfigException("Company type, business model, teams and services are required");
+        }
         if (config.organizationalUnits().size() != 9) {
             throw new ConfigException("The supplied headcount table defines 9 organizational units");
         }

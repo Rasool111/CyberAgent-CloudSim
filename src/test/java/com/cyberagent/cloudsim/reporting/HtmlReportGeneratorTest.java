@@ -45,6 +45,10 @@ class HtmlReportGeneratorTest {
         assertTrue(english.contains("../charts/makespan-by-policy.png"));
         assertTrue(english.contains("../diagrams/network-topology.png"));
         assertTrue(english.contains("EXP-PEAK-WF-SS"));
+        assertTrue(english.contains("Baseline vs optimized"));
+        assertTrue(english.contains("VM configuration comparison"));
+        assertTrue(english.contains("15. Conclusion"));
+        assertTrue(english.contains("Cloud-native software product"));
 
         assertTrue(arabic.contains("dir=\"rtl\""));
         assertTrue(arabic.contains("lang=\"ar\""));
@@ -52,6 +56,9 @@ class HtmlReportGeneratorTest {
         assertTrue(arabic.contains("../charts/"));
         assertTrue(arabic.contains("EXP-PEAK-WF-SS"));
         assertTrue(arabic.contains("Noto Naskh Arabic"));
+        assertTrue(arabic.contains("المقارنة بين الأساس والمحسّن"));
+        assertTrue(arabic.contains("مقارنة إعدادات الأجهزة الافتراضية"));
+        assertTrue(arabic.contains("15. الخلاصة"));
 
         assertTrue(count(english, "EXP-") >= 18);
         assertFalse(english.contains("NaN"));

@@ -15,16 +15,25 @@ All notable changes are recorded here. Dates use ISO format.
 - Explicit cost calculator for CPU, memory, storage, bandwidth and per-second platform time.
 - Required CSV exporters: `normal-load.csv`, `high-load.csv`, `peak-load.csv`, `performance-comparison.csv`, `cost-comparison.csv`, `host-utilization.csv`, `vm-placement.csv`.
 - Additional inventory, per-VM cost, per-experiment and topology CSVs.
-- Nine JFreeChart charts generated from measured experiment results.
-- Six editable Draw.io diagrams with SVG and PNG previews.
-- English and Arabic RTL HTML reports and Chrome-rendered PDF versions.
+- Fourteen JFreeChart charts generated from measured experiment results, including baseline-vs-optimized and VM comparison views.
+- Nine editable Draw.io diagrams with SVG and PNG previews, including the two-plane network, baseline-vs-optimized and VM ranking views.
+- Baseline-vs-optimized CSV, report section and comparison charts.
+- Twelve-VM configuration comparison with measured cost, reservation cost, value ranks and cheapest-VM statement.
+- Six genuine result screenshots embedded in both HTML/PDF reports, with capture-source records.
+- English and Arabic RTL HTML reports and Chrome-rendered PDF versions with final conclusion.
 - SHA-256 artifact manifest and `scripts/validate_delivery.py` independent validator.
-- 29 JUnit tests and final delivery documentation.
+- Complete project guide PDF with an Arabic executive summary and English end-to-end technical narrative.
+- 40 JUnit tests and final delivery documentation.
 
 ### Fixed
 
 - Corrected shortest-path expectation for R1 to DB1 from 4.5 ms to the configured 4.0 ms.
 - Corrected CSV test column indexing after the expanded 16-column cloudlet schema.
+- Corrected CPU cost and utilization to use total MI (`length x PEs`) and added explicit `CostSemantics`.
+- Moved measured workload to real paired `NetworkCloudlet` request/response packets through the CloudSim switch fabric.
+- Fixed SpaceShared PE starvation found by two network TDD spikes: both sides now use non-blocking send + execute tasks, so a late or missing packet cannot hold a PE or create a cross-VM circular wait.
+- Disabled unused CloudSim host state history that accumulated millions of entries and caused an OOM in the final Peak SpaceShared run; added `HostFactoryTest`.
+- Derived fabric bandwidth/delay from configured links instead of hard-coded literals.
 
 ### Documentation
 

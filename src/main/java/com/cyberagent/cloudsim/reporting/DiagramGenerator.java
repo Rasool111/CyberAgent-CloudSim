@@ -51,10 +51,13 @@ public final class DiagramGenerator {
         final List<DiagramOutput> outputs = new ArrayList<>();
         outputs.add(write(companyDiagram(config), outputDir));
         outputs.add(write(networkDiagram(config), outputDir));
+        outputs.add(write(networkDataPlaneDiagram(config), outputDir));
         outputs.add(write(datacenterDiagram(config), outputDir));
         outputs.add(write(placementDiagram(config, results), outputDir));
         outputs.add(write(schedulingDiagram(), outputDir));
         outputs.add(write(methodologyDiagram(), outputDir));
+        outputs.add(write(baselineOptimizedDiagram(results), outputDir));
+        outputs.add(write(vmComparisonDiagram(config, results), outputDir));
         return List.copyOf(outputs);
     }
 
@@ -115,6 +118,107 @@ public final class DiagramGenerator {
         }
         return new Diagram("network-topology", "CyberAgent 14-Node Logical Network Topology",
                 CANVAS_WIDTH, 1000, nodes, edges);
+    }
+
+    private Diagram networkDataPlaneDiagram(final AppConfig config) {
+        final List<Node> nodes = new ArrayList<>();
+        final List<Edge> edges = new ArrayList<>();
+        nodes.add(new Node("control", "Control plane · CloudSim Plus BRITE\n%d logical nodes | %d configured links"
+                .formatted(config.networkNodes().size(), config.networkLinks().size()),
+                60, 130, 520, 100, "#1F4E79", "#0B2E4F"));
+        nodes.add(new Node("internet", "Internet external endpoint\nBroker attachment from Internet → R1", 120, 300, 400, 90,
+                "#9DC3E6", "#1F4E79"));
+        nodes.add(new Node("dc-control", "Datacenter attachment\nFW1 → SW-Core configured link", 120, 450, 400, 90,
+                "#9DC3E6", "#1F4E79"));
+        nodes.add(new Node("topology", "Real SimEntity endpoints\nR1 · FW1 · SW-Core · SW-DMZ · SW-LAN · LB1\nWEB1/2 · API1/2 · DB1/2 · ST1 · MON1",
+                60, 610, 520, 130, "#D9E2F3", "#2F5597"));
+        nodes.add(new Node("fabric", "Data plane · CloudSim Plus switch fabric\nroot / aggregate / edge switches\nbandwidth + switching delay derived from config",
+                960, 130, 560, 130, "#375623", "#1E3A12"));
+        nodes.add(new Node("pair", "Paired NetworkCloudlets\nclient: send request + execute\nserver: execute + send response\nnon-blocking; no receive wait",
+                960, 330, 560, 150, "#2E75B6", "#174A73"));
+        nodes.add(new Node("vm", "Measured VM pair\nsource VM → destination VM\npacket bytes from configured input/output MB", 960, 540, 560, 100,
+                "#A9D18E", "#375623"));
+        nodes.add(new Node("timing", "Measured timing evidence\npacket transfer and waiting feeds\nmakespan · P95 waiting · cost",
+                960, 700, 560, 100, "#E2F0D9", "#548235"));
+        edges.add(new Edge("control", "internet", "broker path"));
+        edges.add(new Edge("control", "dc-control", "datacenter path"));
+        edges.add(new Edge("control", "topology", "maps 14 nodes"));
+        edges.add(new Edge("fabric", "pair", "switches packets"));
+        edges.add(new Edge("pair", "vm", "executes on VMs"));
+        edges.add(new Edge("vm", "timing", "measured events"));
+        edges.add(new Edge("topology", "fabric", "two-plane separation"));
+        return new Diagram("network-two-plane", "Two-Plane Network: BRITE Control Plane and CloudSim Switch Data Plane",
+                CANVAS_WIDTH, 900, nodes, edges);
+    }
+
+    private Diagram baselineOptimizedDiagram(final List<ExperimentResult> results) {
+        final ComparisonGenerator comparison = ComparisonGenerator.from(results);
+        final List<Node> nodes = new ArrayList<>();
+        final List<Edge> edges = new ArrayList<>();
+        nodes.add(new Node("objective", "Selection objective\n" + ComparisonGenerator.OBJECTIVE, 420, 100, 760, 80,
+                "#FFD966", "#7F6000"));
+        int index = 0;
+        for (ComparisonGenerator.ScenarioComparison row : comparison.comparisons()) {
+            final int y = 260 + index * 210;
+            final String scenario = switch (row.scenarioId()) {
+                case "normal" -> "Normal load";
+                case "high" -> "High load";
+                default -> "Peak load";
+            };
+            final String baselineId = "baseline-" + row.scenarioId();
+            final String optimizedId = "optimized-" + row.scenarioId();
+            final String deltaId = "delta-" + row.scenarioId();
+            nodes.add(new Node(baselineId, "Baseline · FirstFit + TimeShared\n" + row.baselineExperimentId()
+                    + "\nmakespan " + fmt(row.baselineMakespanSeconds()) + " s",
+                    80, y, 420, 120, "#9DC3E6", "#1F4E79"));
+            nodes.add(new Node(optimizedId, "Optimized · " + scenario + "\n" + row.optimizedExperimentId()
+                    + "\nmakespan " + fmt(row.optimizedMakespanSeconds()) + " s",
+                    580, y, 420, 120, "#A9D18E", "#375623"));
+            nodes.add(new Node(deltaId, "Measured delta\nmakespan " + signed(row.makespanImprovementPercent())
+                    + "%\ncost " + signed(row.costImprovementPercent()) + "%",
+                    1080, y, 420, 120, "#E2F0D9", "#548235"));
+            edges.add(new Edge(baselineId, optimizedId, "objective"));
+            edges.add(new Edge(optimizedId, deltaId, "measured"));
+            edges.add(new Edge("objective", baselineId, "scenario " + scenario));
+            index++;
+        }
+        return new Diagram("baseline-vs-optimized", "Baseline vs Optimized Configuration by Scenario",
+                CANVAS_WIDTH, 980, nodes, edges);
+    }
+
+    private Diagram vmComparisonDiagram(
+            final AppConfig config,
+            final List<ExperimentResult> results) {
+        final VmConfigurationComparison comparison = VmConfigurationComparison.from(config, results);
+        final List<Node> nodes = new ArrayList<>();
+        final List<Edge> edges = new ArrayList<>();
+        nodes.add(new Node("summary", "Measured 12-VM comparison\ncheapest reservation: VM "
+                + comparison.cheapestReservation().vmId() + " · $"
+                + fmt(comparison.cheapestReservation().reservationCostPerHourUsd())
+                + "/hour\nbest measured value: VM " + comparison.bestMeasuredValue().vmId()
+                + " · $" + fmt(comparison.bestMeasuredValue().averageMeasuredCostPerCloudletUsd())
+                + "/cloudlet", 350, 100, 900, 100, "#1F4E79", "#0B2E4F"));
+        int index = 0;
+        for (VmConfigurationComparison.VmComparisonRow row : comparison.rows()) {
+            final int col = index % 4;
+            final int rowIndex = index / 4;
+            final String id = "vm-" + row.vmId();
+            nodes.add(new Node(id, "VM " + row.vmId() + " · " + row.name()
+                    + "\n" + row.vCpus() + " vCPU | " + row.ramMb() / 1024 + " GB"
+                    + "\nreservation #" + row.reservationCostRank()
+                    + " · value #" + row.measuredValueRank(),
+                    80 + col * 380, 300 + rowIndex * 190, 330, 130,
+                    row.cheapestReservation() ? "#A9D18E" : "#DEEBF7",
+                    row.cheapestReservation() ? "#375623" : "#2E75B6"));
+            edges.add(new Edge("summary", id, "ranked from measured run"));
+            index++;
+        }
+        return new Diagram("vm-configuration-comparison", "VM Configuration Cost and Value Ranking",
+                CANVAS_WIDTH, 1000, nodes, edges);
+    }
+
+    private static String signed(final double value) {
+        return String.format(Locale.US, "%+.2f", value);
     }
 
     private Diagram datacenterDiagram(final AppConfig config) {
@@ -236,7 +340,7 @@ public final class DiagramGenerator {
                 "#D9E2F3", "#2F5597"));
         nodes.add(new Node("cost", "Cost outputs\nCPU | memory | storage | bandwidth | platform | per second", 830, 440, 630, 110,
                 "#D9E2F3", "#2F5597"));
-        nodes.add(new Node("validate", "Validation gates\n54,000 cloudlet rows | 18 summaries | 9 charts | 6 diagrams", 300, 650, 1000, 100,
+        nodes.add(new Node("validate", "Validation gates\n54,000 cloudlet rows | 18 summaries | 14 charts | 9 diagrams", 300, 650, 1000, 100,
                 "#E2F0D9", "#548235"));
         nodes.add(new Node("deliver", "Delivery package\nJava | CSV | Draw.io | charts | PDF reports | README | tests", 300, 800, 1000, 90,
                 "#1F4E79", "#0B2E4F"));

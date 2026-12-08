@@ -1,7 +1,36 @@
+# Maven / Java build artifacts
 target/
-results/*.tmp
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs and build evidence
 *.log
+logs/
+evidence/
+
+# Heavy generated simulation outputs (reproducible via mvn package && java -jar ...)
+results/all-cloudlet-results.csv
+results/normal-load.csv
+results/high-load.csv
+results/peak-load.csv
+results/experiments/
+results/reports/
+results/*.tmp
+CyberAgent-CloudSim-Project-Guide.html
+CyberAgent-CloudSim-Project-Guide.pdf
+
+# Python & screenshot render cache
+__pycache__/
+*.py[cod]
+screenshots/.render/
+
+# IDEs & OS files
 .idea/
 .vscode/
 *.iml
+*.iws
+*.ipr
 .DS_Store
+Thumbs.db

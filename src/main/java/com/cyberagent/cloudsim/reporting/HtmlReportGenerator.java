@@ -39,6 +39,34 @@ public final class HtmlReportGenerator {
             final List<Path> chartPaths,
             final List<DiagramOutput> diagrams,
             final Path outputDir) throws IOException {
+        return generate(config, company, results, chartPaths, diagrams,
+                ComparisonGenerator.from(results), VmConfigurationComparison.from(config, results),
+                List.of(), outputDir);
+    }
+
+    public ReportBundle generate(
+            final AppConfig config,
+            final Company company,
+            final List<ExperimentResult> results,
+            final List<Path> chartPaths,
+            final List<DiagramOutput> diagrams,
+            final ComparisonGenerator comparison,
+            final VmConfigurationComparison vmComparison,
+            final Path outputDir) throws IOException {
+        return generate(config, company, results, chartPaths, diagrams, comparison, vmComparison,
+                List.of(), outputDir);
+    }
+
+    public ReportBundle generate(
+            final AppConfig config,
+            final Company company,
+            final List<ExperimentResult> results,
+            final List<Path> chartPaths,
+            final List<DiagramOutput> diagrams,
+            final ComparisonGenerator comparison,
+            final VmConfigurationComparison vmComparison,
+            final List<Path> screenshots,
+            final Path outputDir) throws IOException {
         if (results == null || results.isEmpty()) {
             throw new IllegalArgumentException("Reports require measured experiment results");
         }
@@ -58,9 +86,11 @@ public final class HtmlReportGenerator {
 
         final Path english = outputDir.resolve("CyberAgent-CloudSimulation-Report-EN.html");
         final Path arabic = outputDir.resolve("CyberAgent-CloudSimulation-Report-AR.html");
-        Files.writeString(english, englishReport(config, company, results, analysis, charts, diagramMap, outputDir),
+        Files.writeString(english, englishReport(config, company, results, analysis, charts, diagramMap,
+                        comparison, vmComparison, screenshots, outputDir),
                 StandardCharsets.UTF_8);
-        Files.writeString(arabic, arabicReport(config, company, results, analysis, charts, diagramMap, outputDir),
+        Files.writeString(arabic, arabicReport(config, company, results, analysis, charts, diagramMap,
+                        comparison, vmComparison, screenshots, outputDir),
                 StandardCharsets.UTF_8);
         return new ReportBundle(english, arabic);
     }
@@ -130,6 +160,9 @@ public final class HtmlReportGenerator {
             final Analysis analysis,
             final Map<String, Path> charts,
             final Map<String, DiagramOutput> diagrams,
+            final ComparisonGenerator comparison,
+            final VmConfigurationComparison vmComparison,
+            final List<Path> screenshots,
             final Path outputDir) {
         final StringBuilder html = new StringBuilder();
         html.append(head("en", "ltr", "CyberAgent Technologies Cloud Infrastructure Simulation Report"));
@@ -150,11 +183,14 @@ public final class HtmlReportGenerator {
                 .append("<li><a href=\"#workload\">Workload scenarios</a></li>")
                 .append("<li><a href=\"#method\">Scheduling and measurement method</a></li>")
                 .append("<li><a href=\"#results\">Measured results</a></li>")
+                .append("<li><a href=\"#baseline\">Baseline vs optimized</a></li>")
+                .append("<li><a href=\"#vm-comparison\">VM configuration comparison</a></li>")
                 .append("<li><a href=\"#charts\">Charts</a></li>")
                 .append("<li><a href=\"#cost\">Cost analysis</a></li>")
                 .append("<li><a href=\"#diagrams\">Architecture diagrams</a></li>")
                 .append("<li><a href=\"#validation\">Validation</a></li>")
                 .append("<li><a href=\"#limitations\">Limitations</a></li>")
+                .append("<li><a href=\"#conclusion\">Conclusion</a></li>")
                 .append("<li><a href=\"#reproduce\">Reproduction</a></li>")
                 .append("</ol></nav>\n");
 
@@ -181,9 +217,13 @@ public final class HtmlReportGenerator {
         html.append("</section>\n");
 
         html.append("<section id=\"company\"><h2>2. Company profile</h2>\n");
-        html.append("<p>").append(h(company.name())).append(" is a ").append(h(company.industry()))
-                .append(" organisation with <strong>").append(company.totalEmployees())
-                .append(" employees</strong>. The supplied headcount table contains nine organisational units: eight delivery departments plus the Executive Management Office. ")
+        html.append("<p>").append(h(company.name())).append(" is a ").append(h(company.companyType()))
+                .append(" operating in <strong>").append(h(company.industry()))
+                .append("</strong> with <strong>").append(company.totalEmployees())
+                .append(" employees</strong>. Its business model is ").append(h(company.businessModel()))
+                .append(". The team structure is ").append(h(company.teams())).append(".</p>\n");
+        html.append("<p><strong>Services modelled:</strong> ").append(h(company.services())).append(".</p>\n");
+        html.append("<p>The supplied headcount table contains nine organisational units: eight delivery departments plus the Executive Management Office. ")
                 .append("The brief separately requires eight departments, so the executive unit is modelled as a governance office rather than a ninth department.</p>\n");
         final List<List<String>> companyRows = new ArrayList<>();
         for (OrganizationalUnit unit : company.organizationalUnits()) {
@@ -218,13 +258,30 @@ public final class HtmlReportGenerator {
         html.append("<section id=\"network\"><h2>4. Logical network topology</h2>\n");
         html.append("<p>The company network is modelled with <strong>exactly 14 logical nodes</strong> and <strong>14 required links</strong>. ")
                 .append("The Internet endpoint is shown on the diagram but is deliberately excluded from the 14-node count. ")
-                .append("The values below are the configured link values; CloudSim Plus BRITE uses them for control-plane event delays.</p>\n");
+                .append("The model is explicitly two-plane: CloudSim Plus BRITE carries the <strong>control-plane</strong> delay between the 14 logical nodes, while the CloudSim Plus switch fabric carries the <strong>data-plane</strong> packet exchange between paired VMs. ")
+                .append("The values below are the configured link values; the fabric derives its bandwidth and switching delay from the same configuration.</p>\n");
         final List<List<String>> linkRows = new ArrayList<>();
         config.networkLinks().forEach(link -> linkRows.add(List.of(link.source(), link.target(),
                 trim(link.bandwidthMbps()) + " Mbps", trim(link.delayMs()) + " ms", link.securityBoundary())));
         html.append(table(List.of("Source", "Target", "Bandwidth", "Delay", "Security boundary"), linkRows));
-        html.append("<p class=\"note\"><strong>Modelling note.</strong> CloudSim Plus 8 VMs are not SimEntity objects. Service nodes therefore use real SimEntity topology endpoints and a separate, validated VM-to-node mapping. ")
-                .append("This preserves the exact 14-node logical inventory while allowing CloudSim's network events to use the configured delays.</p>\n");
+        final List<List<String>> trafficRows = new ArrayList<>();
+        for (String scenarioId : List.of("normal", "high", "peak")) {
+            final var scenarioResults = results.stream()
+                    .filter(result -> result.metrics().scenarioId().equals(scenarioId)).toList();
+            final long inputMb = scenarioResults.stream().mapToLong(result -> result.metrics().totalInputMb()).sum();
+            final long outputMb = scenarioResults.stream().mapToLong(result -> result.metrics().totalOutputMb()).sum();
+            final long cloudlets = scenarioResults.stream().mapToLong(result -> result.metrics().totalCloudlets()).sum();
+            final double brokerDelay = scenarioResults.stream()
+                    .mapToDouble(result -> result.metrics().brokerNetworkDelayMs()).max().orElse(0);
+            trafficRows.add(List.of(scenarioLabel(scenarioId), num(Math.toIntExact(cloudlets)),
+                    num(inputMb) + " MB", num(outputMb) + " MB",
+                    trim(brokerDelay) + " ms", "6 policy combinations"));
+        }
+        html.append("<h3>Measured network activity</h3>\n");
+        html.append(table(List.of("Scenario", "Cloudlets", "Input traffic", "Output traffic",
+                "Broker delay", "Experiments"), trafficRows));
+        html.append("<p class=\"note\"><strong>Modelling note.</strong> CloudSim Plus 8 VMs are not SimEntity objects, so the service nodes are real SimEntity topology endpoints with a validated VM-to-node mapping. ")
+                .append("Workload requests are executed as <code>NetworkCloudlet</code> objects on paired VMs: the client sends the request and executes, while the server executes and sends the response. Neither side blocks on a receive task, so a missing or late packet cannot hold a SpaceShared PE and create a cross-VM deadlock. The request and response packets still traverse the switch fabric, and BRITE supplies the control-plane delays; the report does not claim a packet-perfect production network replica.</p>\n");
         html.append("</section>\n");
 
         html.append("<section id=\"workload\"><h2>5. Workload scenarios</h2>\n");
@@ -279,12 +336,71 @@ public final class HtmlReportGenerator {
         html.append("</ul><p class=\"note\">A lower makespan and a lower cost can come from different configurations. The report does not collapse them into an invented single score.</p></div>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"charts\" class=\"page-break\"><h2>8. Charts generated from measured data</h2>\n");
-        html.append("<p>All nine figures are rendered by JFreeChart directly from the same ExperimentResult objects used for the CSV files.</p>\n");
+        html.append("<section id=\"baseline\"><h2>8. Baseline vs optimized</h2>\n");
+        html.append("<p>The fixed baseline is <strong>FirstFit + TimeShared</strong> in every scenario. The optimized row is the measured best of the six configurations under a documented objective: <strong>")
+                .append(h(ComparisonGenerator.OBJECTIVE)).append("</strong>. Improvement percentages are relative to the baseline; positive means the optimized run is lower for makespan, cost and waiting, or higher for throughput.</p>\n");
+        final List<List<String>> baselineRows = new ArrayList<>();
+        for (ComparisonGenerator.ScenarioComparison row : comparison.comparisons()) {
+            baselineRows.add(List.of(
+                    scenarioLabel(row.scenarioId()),
+                    row.baselineExperimentId(), row.optimizedExperimentId(),
+                    seconds(row.baselineMakespanSeconds()) + " → " + seconds(row.optimizedMakespanSeconds())
+                            + " (" + signedPct(row.makespanImprovementPercent()) + ")",
+                    "$" + money(row.baselineCostUsd()) + " → $" + money(row.optimizedCostUsd())
+                            + " (" + signedPct(row.costImprovementPercent()) + ")",
+                    seconds(row.baselineP95WaitingSeconds()) + " → " + seconds(row.optimizedP95WaitingSeconds())
+                            + " (" + signedPct(row.p95WaitingImprovementPercent()) + ")",
+                    pct(row.baselineCpuUtilizationPercent()) + " → " + pct(row.optimizedCpuUtilizationPercent()),
+                    num(Math.round(row.baselineThroughputPerHour())) + " → "
+                            + num(Math.round(row.optimizedThroughputPerHour())) + " ("
+                            + signedPct(row.throughputImprovementPercent()) + ")"));
+        }
+        html.append(table(List.of("Scenario", "Baseline", "Optimized", "Makespan", "Cost",
+                "P95 waiting", "CPU utilization", "Throughput/hour"), baselineRows));
+        html.append("<p class=\"note\">The optimized configuration is selected from the same 18 measured experiments. It is not a new, untested configuration. ")
+                .append(anyImprovement(comparison)
+                        ? "At least one measured alternative beats the baseline on the primary objective."
+                        : "No measured alternative beat the baseline on the primary objective, so the baseline itself is the measured optimum for this workload.")
+                .append("</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"vm-comparison\"><h2>9. VM configuration comparison</h2>\n");
+        html.append("<p>The 12 VM configurations are compared using the measured per-VM cost rows from all 18 experiments. The reservation cost per hour is a transparent planning figure derived from configured capacity and rates: CPU at full capacity, memory reservation, storage reservation and platform time. It is not a provider quote.</p>\n");
+        final List<List<String>> vmComparisonRows = new ArrayList<>();
+        for (VmConfigurationComparison.VmComparisonRow row : vmComparison.rows()) {
+            vmComparisonRows.add(List.of(
+                    "VM " + row.vmId() + " · " + row.name(), row.role(),
+                    Integer.toString(row.vCpus()), Long.toString(row.ramMb() / 1024),
+                    "$" + money(row.reservationCostPerHourUsd()) + " (#" + row.reservationCostRank() + ")",
+                    "$" + money(row.measuredTotalUsd()),
+                    "$" + money(row.averageMeasuredCostPerCloudletUsd()),
+                    "#" + row.measuredValueRank(),
+                    seconds(row.averageExecutionSeconds()) + " / " + seconds(row.averageWaitingSeconds()),
+                    num(Math.round(row.measuredCloudletsPerUsd()))));
+        }
+        html.append(table(List.of("VM configuration", "Role", "vCPU", "RAM GB",
+                "Reservation $/hour (rank)", "Measured total", "Measured $/cloudlet", "Value rank",
+                "Avg execution / waiting", "Cloudlets per $"), vmComparisonRows));
+        html.append("<p class=\"note\"><strong>Cheapest reservation:</strong> VM ")
+                .append(vmComparison.cheapestReservation().vmId()).append(" (")
+                .append(h(vmComparison.cheapestReservation().name())).append(") at $")
+                .append(money(vmComparison.cheapestReservation().reservationCostPerHourUsd()))
+                .append(" per hour. <strong>Best measured value:</strong> VM ")
+                .append(vmComparison.bestMeasuredValue().vmId()).append(" (")
+                .append(h(vmComparison.bestMeasuredValue().name())).append(") at $")
+                .append(money(vmComparison.bestMeasuredValue().averageMeasuredCostPerCloudletUsd()))
+                .append(" per cloudlet. Rankings use the measured aggregate, not a hand-picked winner. ")
+                .append("<strong>Most cost-efficient scenario:</strong> ").append(h(scenarioLabel(mostCostEfficientScenario(results))))
+                .append(" by average cost per cloudlet across its six policy combinations.</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"charts\" class=\"page-break\"><h2>10. Charts generated from measured data</h2>\n");
+        html.append("<p>All ").append(charts.size())
+                .append(" figures are rendered by JFreeChart directly from the same ExperimentResult objects used for the CSV files.</p>\n");
         appendCharts(html, charts, outputDir, false);
         html.append("</section>\n");
 
-        html.append("<section id=\"cost\" class=\"page-break\"><h2>9. Cost analysis</h2>\n");
+        html.append("<section id=\"cost\" class=\"page-break\"><h2>11. Cost analysis</h2>\n");
         html.append("<p>The explicit cost model avoids CloudSim's own cloudlet cost field, so CPU is never double counted. ")
                 .append("Total experiment cost is the sum of VM infrastructure costs: actual CPU MI plus memory reservation, storage reservation, bandwidth transfer and platform time. ")
                 .append("The per-cloudlet CSV cost contains direct CPU and bandwidth only; VM-level memory, storage and platform charges are reported separately.</p>\n");
@@ -310,24 +426,28 @@ public final class HtmlReportGenerator {
                 .append("They are not a cloud provider's published prices. The report makes no claim that the simulated invoice matches a commercial bill.</p>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"diagrams\" class=\"page-break\"><h2>10. Architecture and method diagrams</h2>\n");
-        html.append("<p>Six editable Draw.io files are delivered with SVG and PNG previews. The previews are rendered from the same model used to write the editable source.</p>\n");
+        html.append("<section id=\"diagrams\" class=\"page-break\"><h2>12. Architecture and method diagrams</h2>\n");
+        html.append("<p>").append(diagrams.size())
+                .append(" editable Draw.io files are delivered with SVG and PNG previews. The previews are rendered from the same model used to write the editable source.</p>\n");
         appendDiagrams(html, diagrams, outputDir, false);
         html.append("</section>\n");
 
-        html.append("<section id=\"validation\"><h2>11. Validation evidence</h2>\n");
+        html.append("<section id=\"validation\"><h2>13. Validation evidence</h2>\n");
         html.append("<ul class=\"checks\">\n");
         html.append("<li>18 unique experiment identifiers were executed.</li>\n");
         html.append("<li>").append(num(analysis.totalCloudlets)).append(" cloudlet result rows were exported across the three scenario files.</li>\n");
         html.append("<li>").append(num(analysis.placements)).append(" VM placement rows were recorded (12 VMs per experiment).</li>\n");
         html.append("<li>Successful cloudlets: ").append(num(analysis.completed)).append("; failed: ").append(num(analysis.failed))
                 .append("; measured success rate: ").append(pct(analysis.successRate)).append(".</li>\n");
-        html.append("<li>Nine charts and six editable diagrams were produced from the same run.</li>\n");
+        html.append("<li>").append(charts.size()).append(" charts and ").append(diagrams.size())
+                .append(" editable diagrams were produced from the same run.</li>\n");
+        html.append("<li>Baseline and optimized rows, plus the 12-VM comparison, were derived from the measured experiment objects, not from hand-entered values.</li>\n");
         html.append("<li>Configuration validation enforces 50 employees, 8 departments, 14 network nodes, 14 links, 4 hosts, 12 VMs, 72 vCPUs and 184 GB VM RAM.</li>\n");
         html.append("</ul>\n");
+        appendScreenshots(html, screenshots, outputDir, false);
         html.append("</section>\n");
 
-        html.append("<section id=\"limitations\"><h2>12. Limitations and honest assumptions</h2>\n");
+        html.append("<section id=\"limitations\"><h2>14. Limitations and honest assumptions</h2>\n");
         html.append("<ul>\n");
         html.append("<li>The cost rates are illustrative model parameters, not provider quotes.</li>\n");
         html.append("<li>The logical 14-node network is not a packet-perfect replica of a production network. BRITE supplies configured delays; CloudSim's switch fabric supplies internal network behaviour.</li>\n");
@@ -338,7 +458,19 @@ public final class HtmlReportGenerator {
         html.append("</ul>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"reproduce\"><h2>13. Reproduction</h2>\n");
+        html.append("<section id=\"conclusion\"><h2>15. Conclusion</h2>\n");
+        html.append("<p>The measured matrix shows that the baseline FirstFit + TimeShared configuration is not automatically the best choice in every scenario. ")
+                .append("Using the documented objective, the optimized configuration improved makespan by ")
+                .append(signedPct(comparison.comparisons().get(0).makespanImprovementPercent())).append(" in normal load, ")
+                .append(signedPct(comparison.comparisons().get(1).makespanImprovementPercent())).append(" in high load and ")
+                .append(signedPct(comparison.comparisons().get(2).makespanImprovementPercent())).append(" in peak load.</p>\n");
+        html.append("<p>The VM comparison adds a cost view rather than a single ranking: the cheapest reservation per hour is <strong>VM ")
+                .append(vmComparison.cheapestReservation().vmId()).append("</strong>, while the lowest measured cost per cloudlet is <strong>VM ")
+                .append(vmComparison.bestMeasuredValue().vmId()).append("</strong>. The two answers are intentionally kept separate because reservation efficiency and measured workload efficiency are different questions.</p>\n");
+        html.append("<p>The delivery therefore answers the required comparison questions with measured CloudSim Plus results, explicit formulas, editable Draw.io diagrams and machine-readable evidence. Cost values remain illustrative and configurable, and the network is a documented two-plane model rather than a production packet trace.</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"reproduce\"><h2>16. Reproduction</h2>\n");
         html.append("<pre>mvn clean test\nmvn -DskipTests package\njava -jar target/cyberagent-cloudsim-1.0.0.jar</pre>\n");
         html.append("<p>The application regenerates the CSV files, charts, diagrams, HTML reports and PDFs. The simulation seed is fixed at ")
                 .append(config.seed()).append(".</p>\n");
@@ -362,6 +494,9 @@ public final class HtmlReportGenerator {
             final Analysis analysis,
             final Map<String, Path> charts,
             final Map<String, DiagramOutput> diagrams,
+            final ComparisonGenerator comparison,
+            final VmConfigurationComparison vmComparison,
+            final List<Path> screenshots,
             final Path outputDir) {
         final StringBuilder html = new StringBuilder();
         html.append(head("ar", "rtl", "تقرير محاكاة البنية السحابية لشركة CyberAgent Technologies"));
@@ -382,11 +517,14 @@ public final class HtmlReportGenerator {
                 .append("<li><a href=\"#workload\">سيناريوهات أحمال العمل</a></li>")
                 .append("<li><a href=\"#method\">منهجية الجدولة والقياس</a></li>")
                 .append("<li><a href=\"#results\">النتائج المقاسة</a></li>")
+                .append("<li><a href=\"#baseline\">المقارنة بين الأساس والمحسّن</a></li>")
+                .append("<li><a href=\"#vm-comparison\">مقارنة إعدادات الأجهزة الافتراضية</a></li>")
                 .append("<li><a href=\"#charts\">الرسوم البيانية</a></li>")
                 .append("<li><a href=\"#cost\">تحليل التكلفة</a></li>")
                 .append("<li><a href=\"#diagrams\">مخططات البنية</a></li>")
                 .append("<li><a href=\"#validation\">التحقق</a></li>")
                 .append("<li><a href=\"#limitations\">القيود</a></li>")
+                .append("<li><a href=\"#conclusion\">الخلاصة</a></li>")
                 .append("<li><a href=\"#reproduce\">إعادة الإنتاج</a></li>")
                 .append("</ol></nav>\n");
 
@@ -413,9 +551,13 @@ public final class HtmlReportGenerator {
         html.append("</section>\n");
 
         html.append("<section id=\"company\"><h2>2. ملف الشركة</h2>\n");
-        html.append("<p>").append(h(company.name())).append(" شركة تعمل في مجال ").append(h(company.industry()))
-                .append(" ولديها <strong>").append(company.totalEmployees())
-                .append(" موظفًا</strong>. يحتوي جدول الموظفين المقدم على تسع وحدات تنظيمية: ثماني إدارات تنفيذية ومكتب إدارة تنفيذية. ")
+        html.append("<p>").append(h(company.name())).append(" هي ").append(h(company.companyType()))
+                .append(" تعمل في مجال <strong>").append(h(company.industry()))
+                .append("</strong> ولديها <strong>").append(company.totalEmployees())
+                .append(" موظفًا</strong>. نموذج العمل هو ").append(h(company.businessModel()))
+                .append("، وهيكل الفرق هو ").append(h(company.teams())).append(".</p>\n");
+        html.append("<p><strong>الخدمات المشمولة:</strong> ").append(h(company.services())).append(".</p>\n");
+        html.append("<p>يحتوي جدول الموظفين المقدم على تسع وحدات تنظيمية: ثماني إدارات تنفيذية ومكتب إدارة تنفيذية. ")
                 .append("ولأن المتطلبات تنص على ثماني إدارات، فقد تم تمثيل المكتب التنفيذي كوحدة حوكمة مستقلة وليس كإدارة تاسعة.</p>\n");
         final List<List<String>> companyRows = new ArrayList<>();
         for (OrganizationalUnit unit : company.organizationalUnits()) {
@@ -450,14 +592,31 @@ public final class HtmlReportGenerator {
         html.append("<section id=\"network\"><h2>4. الشبكة المنطقية</h2>\n");
         html.append("<p>تتكون شبكة الشركة من <strong>14 عقدة منطقية بالضبط</strong> و<strong>14 رابطًا مطلوبًا</strong>. ")
                 .append("تظهر عقدة الإنترنت في المخطط لكنها مستبعدة عمدًا من عدد العقد الأربع عشرة. ")
-                .append("القيم التالية هي قيم الروابط المهيأة، ويستخدمها محرك BRITE في CloudSim Plus لتأخير أحداث مستوى التحكم.</p>\n");
+                .append("النموذج من طائرتين صريحتين: يحمل BRITE في CloudSim Plus <strong>مستوى التحكم</strong> بين العقد المنطقية الأربع عشرة، بينما يحمل نسيج المحولات <strong>مستوى البيانات</strong> لتبادل الحزم بين الأجهزة الافتراضية المقترنة. ")
+                .append("القيم التالية هي قيم الروابط المهيأة، ويشتق النسيج عرض النطاق وتأخير التحويل من الإعداد نفسه.</p>\n");
         final List<List<String>> linkRows = new ArrayList<>();
         config.networkLinks().forEach(link -> linkRows.add(List.of(link.source(), link.target(),
                 trim(link.bandwidthMbps()) + " Mbps", trim(link.delayMs()) + " ms", link.securityBoundary())));
         html.append(table(List.of("المصدر", "الهدف", "عرض النطاق", "التأخير", "حدود الأمان"), linkRows));
-        html.append("<p class=\"note\"><strong>ملاحظة نمذجة.</strong> الأجهزة الافتراضية في CloudSim Plus 8 ليست كائنات SimEntity. ")
-                .append("لذلك تستخدم عقد الخدمة نقاط نهاية حقيقية في الطوبولوجيا، ويُسجل توزيع الأجهزة الافتراضية بشكل منفصل ومُتحقق منه. ")
-                .append("يحافظ ذلك على جرد العقد الأربع عشرة مع تمكين أحداث الشبكة من استخدام التأخيرات المهيأة.</p>\n");
+        final List<List<String>> trafficRows = new ArrayList<>();
+        for (String scenarioId : List.of("normal", "high", "peak")) {
+            final var scenarioResults = results.stream()
+                    .filter(result -> result.metrics().scenarioId().equals(scenarioId)).toList();
+            final long inputMb = scenarioResults.stream().mapToLong(result -> result.metrics().totalInputMb()).sum();
+            final long outputMb = scenarioResults.stream().mapToLong(result -> result.metrics().totalOutputMb()).sum();
+            final long cloudlets = scenarioResults.stream().mapToLong(result -> result.metrics().totalCloudlets()).sum();
+            final double brokerDelay = scenarioResults.stream()
+                    .mapToDouble(result -> result.metrics().brokerNetworkDelayMs()).max().orElse(0);
+            trafficRows.add(List.of(scenarioLabelAr(scenarioId), num(Math.toIntExact(cloudlets)),
+                    num(inputMb) + " MB", num(outputMb) + " MB",
+                    trim(brokerDelay) + " ms", "6 تركيبات سياسات"));
+        }
+        html.append("<h3>حركة الشبكة المقاسة</h3>\n");
+        html.append(table(List.of("السيناريو", "المهام", "حركة الإدخال", "حركة الإخراج",
+                "تأخير الوسيط", "التجارب"), trafficRows));
+        html.append("<p class=\"note\"><strong>ملاحظة نمذجة.</strong> الأجهزة الافتراضية في CloudSim Plus 8 ليست كائنات SimEntity، لذلك تستخدم عقد الخدمة نقاط نهاية حقيقية في الطوبولوجيا مع خريطة تحقق بين الأجهزة والعقد. ")
+                .append("تُنفَّذ طلبات العمل ككائنات <code>NetworkCloudlet</code> على أجهزة افتراضية مقترنة: يرسل العميل الطلب وينفّذ، ثم يستقبله الخادم وينفّذ ويرسل الاستجابة. ولا ينتظر العميل الاستجابة، وهو ما يمنع تجويع وحدات المعالجة في تشغيل SpaceShared. ")
+                .append("لذلك يشارك كل من نسيج المحولات وBRITE في كل تشغيل مقاس، ولا يدّعي التقرير أنه نسخة مطابقة لحزم شبكة إنتاج.</p>\n");
         html.append("</section>\n");
 
         html.append("<section id=\"workload\"><h2>5. سيناريوهات أحمال العمل</h2>\n");
@@ -512,12 +671,71 @@ public final class HtmlReportGenerator {
         html.append("</ul><p class=\"note\">قد يحقق أسرع زمن إنجاز وأقل تكلفة تركيبتين مختلفتين. لا يجمع التقرير بينهما في درجة واحدة مُختلقة.</p></div>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"charts\" class=\"page-break\"><h2>8. رسوم بيانية مولدة من البيانات المقاسة</h2>\n");
-        html.append("<p>جميع الرسوم التسعة يرسمها JFreeChart مباشرة من كائنات النتائج نفسها المستخدمة في ملفات CSV.</p>\n");
+        html.append("<section id=\"baseline\"><h2>8. المقارنة بين الأساس والمحسّن</h2>\n");
+        html.append("<p>الأساس الثابت هو <strong>FirstFit + TimeShared</strong> في كل سيناريو. وصف المحسّن هو الأفضل المقاس من بين التركيبات الست وفق هدف موثق: <strong>")
+                .append(h(ComparisonGenerator.OBJECTIVE)).append("</strong>. تُحسب نسب التحسن مقارنة بالأساس؛ والقيمة الموجبة تعني انخفاضًا في زمن الإنجاز أو التكلفة أو الانتظار، أو ارتفاعًا في الإنتاجية.</p>\n");
+        final List<List<String>> baselineRows = new ArrayList<>();
+        for (ComparisonGenerator.ScenarioComparison row : comparison.comparisons()) {
+            baselineRows.add(List.of(
+                    scenarioLabelAr(row.scenarioId()),
+                    row.baselineExperimentId(), row.optimizedExperimentId(),
+                    seconds(row.baselineMakespanSeconds()) + " ← " + seconds(row.optimizedMakespanSeconds())
+                            + " (" + signedPct(row.makespanImprovementPercent()) + ")",
+                    "$" + money(row.baselineCostUsd()) + " ← $" + money(row.optimizedCostUsd())
+                            + " (" + signedPct(row.costImprovementPercent()) + ")",
+                    seconds(row.baselineP95WaitingSeconds()) + " ← " + seconds(row.optimizedP95WaitingSeconds())
+                            + " (" + signedPct(row.p95WaitingImprovementPercent()) + ")",
+                    pct(row.baselineCpuUtilizationPercent()) + " ← " + pct(row.optimizedCpuUtilizationPercent()),
+                    num(Math.round(row.baselineThroughputPerHour())) + " ← "
+                            + num(Math.round(row.optimizedThroughputPerHour())) + " ("
+                            + signedPct(row.throughputImprovementPercent()) + ")"));
+        }
+        html.append(table(List.of("السيناريو", "الأساس", "المحسّن", "زمن الإنجاز", "التكلفة",
+                "انتظار P95", "استغلال المعالج", "الإنتاجية/ساعة"), baselineRows));
+        html.append("<p class=\"note\">يُختار الإعداد المحسّن من التجارب الثماني عشرة المقاسة نفسها، وليس إعدادًا جديدًا غير مختبر. ")
+                .append(anyImprovement(comparison)
+                        ? "هناك بديل مقاس يتفوق على الأساس وفق الهدف الأساسي."
+                        : "لم يتفوق أي بديل مقاس على الأساس وفق الهدف الأساسي، لذا فالأساس نفسه هو الأمثل المقاس لهذا الحمل.")
+                .append("</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"vm-comparison\"><h2>9. مقارنة إعدادات الأجهزة الافتراضية</h2>\n");
+        html.append("<p>تُقارن إعدادات الأجهزة الافتراضية الاثنا عشر باستخدام صفوف التكلفة المقاسة لكل جهاز في التجارب الثماني عشرة. وتكلفة الحجز في الساعة رقم تخطيطي شفاف مشتق من السعة والأسعار المهيأة: المعالج بكامل السعة، وحجز الذاكرة، وحجز التخزين، وزمن المنصة. وهو ليس عرض سعر من مزوّد.</p>\n");
+        final List<List<String>> vmComparisonRows = new ArrayList<>();
+        for (VmConfigurationComparison.VmComparisonRow row : vmComparison.rows()) {
+            vmComparisonRows.add(List.of(
+                    "VM " + row.vmId() + " · " + row.name(), row.role(),
+                    Integer.toString(row.vCpus()), Long.toString(row.ramMb() / 1024),
+                    "$" + money(row.reservationCostPerHourUsd()) + " (#" + row.reservationCostRank() + ")",
+                    "$" + money(row.measuredTotalUsd()),
+                    "$" + money(row.averageMeasuredCostPerCloudletUsd()),
+                    "#" + row.measuredValueRank(),
+                    seconds(row.averageExecutionSeconds()) + " / " + seconds(row.averageWaitingSeconds()),
+                    num(Math.round(row.measuredCloudletsPerUsd()))));
+        }
+        html.append(table(List.of("إعداد الجهاز", "الدور", "vCPU", "ذاكرة GB",
+                "حجز $/ساعة (الترتيب)", "الإجمالي المقاس", "$/مهمة مقاسة", "ترتيب القيمة",
+                "متوسط التنفيذ / الانتظار", "مهام لكل $"), vmComparisonRows));
+        html.append("<p class=\"note\"><strong>أرخص حجز:</strong> الجهاز ")
+                .append(vmComparison.cheapestReservation().vmId()).append(" (")
+                .append(h(vmComparison.cheapestReservation().name())).append(") بتكلفة $")
+                .append(money(vmComparison.cheapestReservation().reservationCostPerHourUsd()))
+                .append(" في الساعة. <strong>أفضل قيمة مقاسة:</strong> الجهاز ")
+                .append(vmComparison.bestMeasuredValue().vmId()).append(" (")
+                .append(h(vmComparison.bestMeasuredValue().name())).append(") بتكلفة $")
+                .append(money(vmComparison.bestMeasuredValue().averageMeasuredCostPerCloudletUsd()))
+                .append(" لكل مهمة. تعتمد الترتيبات على القياس المجمّع وليس على اختيار يدوي. ")
+                .append("<strong>السيناريو الأكثر كفاءة في التكلفة:</strong> ").append(h(scenarioLabelAr(mostCostEfficientScenario(results))))
+                .append(" بمتوسط تكلفة لكل مهمة عبر تركيبات السياسات الست.</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"charts\" class=\"page-break\"><h2>10. رسوم بيانية مولدة من البيانات المقاسة</h2>\n");
+        html.append("<p>جميع الرسوم البالغ عددها ").append(charts.size())
+                .append(" يرسمها JFreeChart مباشرة من كائنات النتائج نفسها المستخدمة في ملفات CSV.</p>\n");
         appendCharts(html, charts, outputDir, true);
         html.append("</section>\n");
 
-        html.append("<section id=\"cost\" class=\"page-break\"><h2>9. تحليل التكلفة</h2>\n");
+        html.append("<section id=\"cost\" class=\"page-break\"><h2>11. تحليل التكلفة</h2>\n");
         html.append("<p>يتجنب نموذج التكلفة الصريح حقل التكلفة الداخلي في CloudSim، حتى لا تُحسب تكلفة المعالج مرتين. ")
                 .append("إجمالي تكلفة التجربة هو مجموع تكاليف البنية الافتراضية: MI الفعلي للمعالج، وحجز الذاكرة، وحجز التخزين، ونقل البيانات، وزمن المنصة. ")
                 .append("أما تكلفة المهمة في ملف CSV فتشمل المعالج وعرض النطاق مباشرة فقط، وتُعرض تكاليف الذاكرة والتخزين والمنصة لكل جهاز افتراضي بشكل منفصل.</p>\n");
@@ -543,24 +761,28 @@ public final class HtmlReportGenerator {
                 .append("وليست أسعارًا منشورة لمزوّد سحابي. لا يدّعي التقرير أن الفاتورة المحاكاة تطابق فاتورة تجارية حقيقية.</p>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"diagrams\" class=\"page-break\"><h2>10. مخططات البنية والمنهجية</h2>\n");
-        html.append("<p>يُسلَّم ستة ملفات Draw.io قابلة للتحرير مع معاينات SVG وPNG. والمعاينات مرسومة من النموذج نفسه المستخدم لكتابة المصدر القابل للتحرير.</p>\n");
+        html.append("<section id=\"diagrams\" class=\"page-break\"><h2>12. مخططات البنية والمنهجية</h2>\n");
+        html.append("<p>يُسلَّم ").append(diagrams.size())
+                .append(" ملفات Draw.io قابلة للتحرير مع معاينات SVG وPNG. والمعاينات مرسومة من النموذج نفسه المستخدم لكتابة المصدر القابل للتحرير.</p>\n");
         appendDiagrams(html, diagrams, outputDir, true);
         html.append("</section>\n");
 
-        html.append("<section id=\"validation\"><h2>11. أدلة التحقق</h2>\n");
+        html.append("<section id=\"validation\"><h2>13. أدلة التحقق</h2>\n");
         html.append("<ul class=\"checks\">\n");
         html.append("<li>تم تنفيذ 18 معرف تجربة فريدًا.</li>\n");
         html.append("<li>تم تصدير ").append(num(analysis.totalCloudlets)).append(" صفًا لنتائج المهام عبر ملفات السيناريوهات الثلاثة.</li>\n");
         html.append("<li>تم تسجيل ").append(num(analysis.placements)).append(" صفًا لتوزيع الأجهزة الافتراضية (12 جهازًا لكل تجربة).</li>\n");
         html.append("<li>المهام الناجحة: ").append(num(analysis.completed)).append("؛ الفاشلة: ").append(num(analysis.failed))
                 .append("؛ نسبة النجاح المقاسة: ").append(pct(analysis.successRate)).append(".</li>\n");
-        html.append("<li>تم إنتاج تسعة رسوم بيانية وستة مخططات قابلة للتحرير من التشغيل نفسه.</li>\n");
+        html.append("<li>تم إنتاج ").append(charts.size()).append(" رسمًا بيانيًا و")
+                .append(diagrams.size()).append(" مخططًا قابلًا للتحرير من التشغيل نفسه.</li>\n");
+        html.append("<li>استُخرجت صفوف الأساس والمحسّن ومقارنة الأجهزة الاثني عشر من كائنات التجارب المقاسة، وليس من قيم يدوية.</li>\n");
         html.append("<li>يفرض التحقق الإعدادي 50 موظفًا و8 إدارات و14 عقدة شبكة و14 رابطًا و4 خوادم و12 جهازًا افتراضيًا و72 vCPU و184 GB ذاكرة افتراضية.</li>\n");
         html.append("</ul>\n");
+        appendScreenshots(html, screenshots, outputDir, true);
         html.append("</section>\n");
 
-        html.append("<section id=\"limitations\"><h2>12. القيود والافتراضات الصريحة</h2>\n");
+        html.append("<section id=\"limitations\"><h2>14. القيود والافتراضات الصريحة</h2>\n");
         html.append("<ul>\n");
         html.append("<li>أسعار التكلفة معاملات توضيحية للنموذج وليست عروض أسعار من مزوّد.</li>\n");
         html.append("<li>الشبكة المنطقية ذات العقد الأربع عشرة ليست نسخة مطابقة تمامًا لشبكة إنتاج على مستوى الحزم. يوفّر BRITE التأخيرات المهيأة، ويوفر نسيج المحولات سلوك الشبكة الداخلية.</li>\n");
@@ -571,7 +793,19 @@ public final class HtmlReportGenerator {
         html.append("</ul>\n");
         html.append("</section>\n");
 
-        html.append("<section id=\"reproduce\"><h2>13. إعادة الإنتاج</h2>\n");
+        html.append("<section id=\"conclusion\"><h2>15. الخلاصة</h2>\n");
+        html.append("<p>تُظهر المصفوفة المقاسة أن إعداد الأساس FirstFit + TimeShared ليس الخيار الأفضل تلقائيًا في كل سيناريو. ")
+                .append("وباستخدام الهدف الموثق، حسّن الإعداد المحسّن زمن الإنجاز بنسبة ")
+                .append(signedPct(comparison.comparisons().get(0).makespanImprovementPercent())).append(" في الحمل العادي و")
+                .append(signedPct(comparison.comparisons().get(1).makespanImprovementPercent())).append(" في الحمل المرتفع و")
+                .append(signedPct(comparison.comparisons().get(2).makespanImprovementPercent())).append(" في حمل الذروة.</p>\n");
+        html.append("<p>وتضيف مقارنة الأجهزة الافتراضية بُعد التكلفة بدلًا من ترتيب واحد: أرخص حجز في الساعة هو <strong>VM ")
+                .append(vmComparison.cheapestReservation().vmId()).append("</strong>، بينما أقل تكلفة مقاسة لكل مهمة هي <strong>VM ")
+                .append(vmComparison.bestMeasuredValue().vmId()).append("</strong>. ويُبقي التقرير الإجابتين منفصلتين لأن كفاءة الحجز وكفاءة حمل العمل المقاس سؤالان مختلفان.</p>\n");
+        html.append("<p>وهكذا يجيب التسليم عن أسئلة المقارنة المطلوبة بنتائج CloudSim Plus مقاسة، وصيغ صريحة، ومخططات Draw.io قابلة للتحرير، وأدلة قابلة للقراءة آليًا. وتبقى قيم التكلفة توضيحية وقابلة للتعديل، والشبكة نموذجًا موثقًا من طائرتين وليست تتبعًا لحزم شبكة إنتاج.</p>\n");
+        html.append("</section>\n");
+
+        html.append("<section id=\"reproduce\"><h2>16. إعادة الإنتاج</h2>\n");
         html.append("<pre>mvn clean test\nmvn -DskipTests package\njava -jar target/cyberagent-cloudsim-1.0.0.jar</pre>\n");
         html.append("<p>يعيد التطبيق توليد ملفات CSV والرسوم والمخططات وتقارير HTML وملفات PDF. بذرة المحاكاة ثابتة عند ")
                 .append(config.seed()).append(".</p>\n");
@@ -596,7 +830,10 @@ public final class HtmlReportGenerator {
         final List<String> order = List.of(
                 "makespan-by-policy.png", "execution-time-by-policy.png", "waiting-time-by-policy.png",
                 "cpu-utilization-by-policy.png", "throughput-by-policy.png", "success-rate-by-policy.png",
-                "total-cost-by-policy.png", "cost-breakdown-by-scenario.png", "host-utilization-by-policy.png");
+                "total-cost-by-policy.png", "cost-breakdown-by-scenario.png", "host-utilization-by-policy.png",
+                "baseline-vs-optimized-makespan.png", "baseline-vs-optimized-cost.png",
+                "baseline-vs-optimized-waiting.png", "vm-reservation-cost-per-hour.png",
+                "vm-measured-cost-per-cloudlet.png");
         int index = 1;
         for (String file : order) {
             final Path path = charts.get(file);
@@ -629,6 +866,30 @@ public final class HtmlReportGenerator {
                     .append(" &middot; <code>").append(h(diagram.drawio().getFileName().toString()))
                     .append("</code></figcaption></figure>\n");
         }
+    }
+
+    private static void appendScreenshots(
+            final StringBuilder html,
+            final List<Path> screenshots,
+            final Path outputDir,
+            final boolean arabic) {
+        if (screenshots == null || screenshots.isEmpty()) {
+            return;
+        }
+        html.append("<h3>").append(arabic ? "أدلة لقطات الشاشة" : "Screenshot evidence")
+                .append("</h3>\n");
+        html.append("<p>").append(arabic
+                        ? "لقطات ملتقطة من التشغيل الفعلي والتقارير المولدة، محفوظة أيضًا في مجلد screenshots."
+                        : "Captured from the actual run and generated reports; the originals are also kept in the screenshots directory.")
+                .append("</p>\n<div class=\"gallery\">\n");
+        for (Path screenshot : screenshots) {
+            final String name = screenshot.getFileName().toString();
+            final String caption = name.replaceAll("^[0-9]+-", "").replace(".png", "").replace('-', ' ');
+            html.append("<figure><img src=\"").append(h(relative(outputDir, screenshot)))
+                    .append("\" alt=\"").append(h(caption)).append("\"><figcaption>")
+                    .append(h(caption)).append("</figcaption></figure>\n");
+        }
+        html.append("</div>\n");
     }
 
     private static String relative(final Path outputDir, final Path file) {
@@ -696,6 +957,8 @@ public final class HtmlReportGenerator {
                 .checks { background: #f8fbfe; border: 1px solid #cbd8e6; border-radius: 2mm; padding: 4mm 8mm; }
                 figure { margin: 5mm 0 8mm; text-align: center; page-break-inside: avoid; }
                 figure img { max-width: 100%; max-height: 170mm; border: 1px solid #d5dee8; border-radius: 2mm; background: #fff; }
+                .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(80mm, 1fr)); gap: 4mm; align-items: start; }
+                .gallery figure { margin: 0; }
                 figcaption { color: #52606d; font-size: 8.5pt; margin-top: 2mm; }
                 code { background: #eef2f6; padding: .5mm 1.2mm; border-radius: 1mm; font-size: 9pt; }
                 pre { background: #0f2438; color: #d8ecff; padding: 4mm; border-radius: 2mm; direction: ltr; text-align: left; font-size: 9pt; overflow-wrap: anywhere; }
@@ -728,6 +991,10 @@ public final class HtmlReportGenerator {
         return String.format(Locale.US, "%.2f%%", value);
     }
 
+    private static String signedPct(final double value) {
+        return String.format(Locale.US, "%+.2f%%", value);
+    }
+
     private static String seconds(final double value) {
         return String.format(Locale.US, "%,.3f s", value);
     }
@@ -757,6 +1024,34 @@ public final class HtmlReportGenerator {
             case "peak" -> "Peak";
             default -> id;
         };
+    }
+
+    private static boolean anyImprovement(final ComparisonGenerator comparison) {
+        return comparison.comparisons().stream().anyMatch(row ->
+                row.makespanImprovementPercent() > 0.001
+                        || row.costImprovementPercent() > 0.001
+                        || row.p95WaitingImprovementPercent() > 0.001
+                        || row.throughputImprovementPercent() > 0.001);
+    }
+
+    private static String mostCostEfficientScenario(final List<ExperimentResult> results) {
+        final Map<String, double[]> totals = new LinkedHashMap<>();
+        for (ExperimentResult result : results) {
+            final var metric = result.metrics();
+            final double[] values = totals.computeIfAbsent(metric.scenarioId(), ignored -> new double[2]);
+            values[0] += metric.costPerCloudletUsd();
+            values[1]++;
+        }
+        String best = "";
+        double bestAverage = Double.MAX_VALUE;
+        for (var entry : totals.entrySet()) {
+            final double average = entry.getValue()[1] == 0 ? 0 : entry.getValue()[0] / entry.getValue()[1];
+            if (average < bestAverage) {
+                bestAverage = average;
+                best = entry.getKey();
+            }
+        }
+        return best;
     }
 
     private static String scenarioLabelAr(final String id) {

@@ -35,6 +35,37 @@ public final class ChartGenerator {
             new Color(0x70AD47), new Color(0xC55A11), new Color(0xF4B183)
     };
 
+    public List<Path> generateComparisonCharts(
+            final ComparisonGenerator comparison,
+            final Path outputDir) throws IOException {
+        Files.createDirectories(outputDir);
+        final List<Path> outputs = new ArrayList<>();
+        outputs.add(writeComparisonChart(outputDir.resolve("baseline-vs-optimized-makespan.png"),
+                "Baseline vs Optimized Makespan", "Makespan (seconds)", comparison,
+                ScenarioComparisonMetric.MAKESPAN));
+        outputs.add(writeComparisonChart(outputDir.resolve("baseline-vs-optimized-cost.png"),
+                "Baseline vs Optimized Cost", "Total cost (illustrative USD)", comparison,
+                ScenarioComparisonMetric.COST));
+        outputs.add(writeComparisonChart(outputDir.resolve("baseline-vs-optimized-waiting.png"),
+                "Baseline vs Optimized P95 Waiting Time", "P95 waiting time (seconds)", comparison,
+                ScenarioComparisonMetric.P95_WAITING));
+        return List.copyOf(outputs);
+    }
+
+    public List<Path> generateVmCharts(
+            final VmConfigurationComparison comparison,
+            final Path outputDir) throws IOException {
+        Files.createDirectories(outputDir);
+        final List<Path> outputs = new ArrayList<>();
+        outputs.add(writeVmChart(outputDir.resolve("vm-reservation-cost-per-hour.png"),
+                "VM Reservation Cost per Hour", "Illustrative USD per hour",
+                comparison, VmConfigurationComparison.VmComparisonRow::reservationCostPerHourUsd));
+        outputs.add(writeVmChart(outputDir.resolve("vm-measured-cost-per-cloudlet.png"),
+                "Measured VM Cost per Cloudlet", "Illustrative USD per cloudlet",
+                comparison, VmConfigurationComparison.VmComparisonRow::averageMeasuredCostPerCloudletUsd));
+        return List.copyOf(outputs);
+    }
+
     public List<Path> generateAll(final List<ExperimentResult> results, final Path outputDir) throws IOException {
         if (results == null || results.isEmpty()) {
             throw new IllegalArgumentException("Charts require at least one measured experiment result");
@@ -142,6 +173,68 @@ public final class ChartGenerator {
         style(chart);
         ChartUtils.saveChartAsPNG(output.toFile(), chart, WIDTH, HEIGHT);
         return output;
+    }
+
+    private Path writeComparisonChart(
+            final Path output,
+            final String title,
+            final String yLabel,
+            final ComparisonGenerator comparison,
+            final ScenarioComparisonMetric metric) throws IOException {
+        final DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        for (ComparisonGenerator.ScenarioComparison row : comparison.comparisons()) {
+            dataset.addValue(metric.baseline(row), "Baseline (FirstFit/TimeShared)",
+                    scenarioLabel(row.scenarioId()));
+            dataset.addValue(metric.optimized(row), "Optimized (measured best)",
+                    scenarioLabel(row.scenarioId()));
+        }
+        final JFreeChart chart = ChartFactory.createBarChart(
+                title, "Workload scenario", yLabel, dataset,
+                PlotOrientation.VERTICAL, true, false, false);
+        style(chart);
+        ChartUtils.saveChartAsPNG(output.toFile(), chart, WIDTH, HEIGHT);
+        return output;
+    }
+
+    private Path writeVmChart(
+            final Path output,
+            final String title,
+            final String yLabel,
+            final VmConfigurationComparison comparison,
+            final ToDoubleFunction<VmConfigurationComparison.VmComparisonRow> metric) throws IOException {
+        final DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        for (VmConfigurationComparison.VmComparisonRow row : comparison.rows()) {
+            dataset.addValue(metric.applyAsDouble(row), "Measured VM configuration",
+                    "VM " + row.vmId());
+        }
+        final JFreeChart chart = ChartFactory.createBarChart(
+                title, "VM configuration", yLabel, dataset,
+                PlotOrientation.VERTICAL, false, false, false);
+        style(chart);
+        ChartUtils.saveChartAsPNG(output.toFile(), chart, 1800, HEIGHT);
+        return output;
+    }
+
+    private enum ScenarioComparisonMetric {
+        MAKESPAN,
+        COST,
+        P95_WAITING;
+
+        private double baseline(final ComparisonGenerator.ScenarioComparison row) {
+            return switch (this) {
+                case MAKESPAN -> row.baselineMakespanSeconds();
+                case COST -> row.baselineCostUsd();
+                case P95_WAITING -> row.baselineP95WaitingSeconds();
+            };
+        }
+
+        private double optimized(final ComparisonGenerator.ScenarioComparison row) {
+            return switch (this) {
+                case MAKESPAN -> row.optimizedMakespanSeconds();
+                case COST -> row.optimizedCostUsd();
+                case P95_WAITING -> row.optimizedP95WaitingSeconds();
+            };
+        }
     }
 
     private static double average(

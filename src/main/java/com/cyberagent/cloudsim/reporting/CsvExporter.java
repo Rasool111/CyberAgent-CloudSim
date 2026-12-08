@@ -28,7 +28,7 @@ public final class CsvExporter {
     private static final List<String> CLOUDLET_HEADERS = List.of(
             "CloudletId", "VMId", "HostId", "StartTime", "FinishTime", "ExecutionTime", "Cost", "Status",
             "ExperimentId", "Scenario", "Department", "TaskType", "WaitingTime",
-            "AllocationPolicy", "SchedulingPolicy", "CPUUtilization");
+            "AllocationPolicy", "SchedulingPolicy", "CPUUtilization", "CostSemantics");
 
     private final AppConfig config;
     private final Path resultsDir;
@@ -84,7 +84,8 @@ public final class CsvExporter {
                 fmt(c.startTime(), 6), fmt(c.finishTime(), 6), fmt(c.executionTime(), 6),
                 fmt(c.cost(), 9), c.status(), c.experimentId(), c.scenarioId(),
                 c.departmentId(), c.taskType(), fmt(c.waitingTime(), 6),
-                c.allocationPolicy(), c.schedulingPolicy(), fmt(c.cpuUtilizationPercent(), 4));
+                c.allocationPolicy(), c.schedulingPolicy(), fmt(c.cpuUtilizationPercent(), 4),
+                "DIRECT_CPU_BANDWIDTH_USD");
     }
 
     private void exportPerformanceComparison(final List<ExperimentResult> results) throws IOException {
@@ -310,6 +311,8 @@ public final class CsvExporter {
                 | host-utilization.csv | CPU, RAM, bandwidth and PE utilization per host |
                 | vm-placement.csv | VM-to-host placement by experiment |
                 | workload-distribution.csv | Department/task counts and MI per scenario |
+                | baseline-vs-optimized.csv | Fixed baseline versus measured best per scenario |
+                | vm-configuration-comparison.csv | 12-VM measured costs, reservation cost/hour and rankings |
                 | network-topology.csv | Validated 14-node topology and link values |
                 | host-inventory.csv / vm-inventory.csv | Physical and virtual resource inventory |
                 | departments.csv / employees.csv | Company model |
@@ -318,6 +321,9 @@ public final class CsvExporter {
 
                 Cost rates are illustrative and configurable in `config/application.properties`.
                 They are not claimed to be a cloud provider's published prices.
+                Per-cloudlet `Cost` is direct CPU (total MI) plus bandwidth and is labelled
+                `CostSemantics=DIRECT_CPU_BANDWIDTH_USD`; memory, storage and platform are
+                reported at VM level in `cost-per-vm.csv` and are never double counted.
                 """;
         Files.writeString(resultsDir.resolve("README.md"), text, StandardCharsets.UTF_8);
     }

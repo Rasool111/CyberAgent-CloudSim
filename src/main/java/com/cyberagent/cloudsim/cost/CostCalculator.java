@@ -16,7 +16,7 @@ import java.util.Map;
  * twice. All units are stated in the method names and in the report.
  *
  * Total experiment cost = sum of VM infrastructure costs:
- *  - CPU: actual cloudlet MI x CPU rate per MI
+ *  - CPU: total cloudlet MI (Cloudlet.getTotalLength() = length x PEs) x CPU rate per MI
  *  - memory: VM RAM (MB) x VM lifetime (s) x rate per MB-second
  *  - storage: VM disk (GB) x VM lifetime (h) x rate per GB-hour
  *  - bandwidth: request input + output (MB) x rate per MB
@@ -33,7 +33,7 @@ public final class CostCalculator {
     }
 
     public double directCloudletCost(final Cloudlet cloudlet) {
-        final double cpu = cloudlet.getLength() * rates.cpuPerMi();
+        final double cpu = cloudlet.getTotalLength() * rates.cpuPerMi();
         final double transferMb = cloudlet.getFileSize() + cloudlet.getOutputSize();
         return cpu + transferMb * rates.bandwidthPerMb();
     }
@@ -56,7 +56,7 @@ public final class CostCalculator {
             final VmConfig config = catalog.config(vm);
             final List<Cloudlet> assigned = byVm.getOrDefault((int) vm.getId(), List.of());
             final double cpu = assigned.stream()
-                    .mapToLong(Cloudlet::getLength)
+                    .mapToLong(Cloudlet::getTotalLength)
                     .sum() * rates.cpuPerMi();
             final double transferMb = assigned.stream()
                     .mapToLong(c -> c.getFileSize() + c.getOutputSize())

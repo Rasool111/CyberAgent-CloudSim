@@ -6,6 +6,10 @@ public record Company(
         String name,
         String shortName,
         String industry,
+        String companyType,
+        String businessModel,
+        String teams,
+        String services,
         String slogan,
         List<OrganizationalUnit> organizationalUnits) {
 

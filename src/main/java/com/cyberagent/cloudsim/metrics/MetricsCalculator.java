@@ -92,7 +92,7 @@ public final class MetricsCalculator {
             final double waiting = Math.max(0, cloudlet.getWaitingTime());
             final double cpuUtil = vm == null || execution <= 0
                     ? 0
-                    : Math.min(100.0, (cloudlet.getLength() / execution) / vm.getTotalMipsCapacity() * 100.0);
+                    : Math.min(100.0, (cloudlet.getTotalLength() / execution) / vm.getTotalMipsCapacity() * 100.0);
             final String status = success ? "SUCCESS" : cloudlet.getStatus().name();
 
             results.add(new CloudletResult(
@@ -115,12 +115,12 @@ public final class MetricsCalculator {
 
             if (success) {
                 completed++;
-                totalMi += cloudlet.getLength();
+                totalMi += cloudlet.getTotalLength();
                 inputMb += cloudlet.getFileSize();
                 outputMb += cloudlet.getOutputSize();
-                miByHost.merge(hostId, cloudlet.getLength(), Long::sum);
+                miByHost.merge(hostId, cloudlet.getTotalLength(), Long::sum);
                 if (spec != null) {
-                    miByDepartment.merge(spec.departmentId(), cloudlet.getLength(), Long::sum);
+                    miByDepartment.merge(spec.departmentId(), cloudlet.getTotalLength(), Long::sum);
                 }
             } else {
                 failed++;

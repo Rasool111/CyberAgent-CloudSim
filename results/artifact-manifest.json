@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T12:51:10.716624088Z",
+  "generatedAt": "2026-12-03T00:22:11.108864616Z",
   "company": "CyberAgent Technologies",
   "employees": 50,
   "departments": 8,
@@ -7,94 +7,648 @@
   "cloudletRows": 54000,
   "completedCloudlets": 54000,
   "failedCloudlets": 0,
-  "charts": 9,
-  "diagrams": 6,
+  "charts": 14,
+  "diagrams": 9,
+  "screenshots": 6,
   "pdfRendered": true,
   "pdfNote": "Rendered with /usr/bin/google-chrome",
   "seed": 20261130,
   "artifacts": [
-    {"path": "README.md", "bytes": 1340, "sha256": "586ee1ff1d17330c95367e3c7438a5f070d40ac7829e79a6fdd8030e9341d6e6", "mediaType": "text/plain"},
-    {"path": "all-cloudlet-results.csv", "bytes": 7496510, "sha256": "14d33f7c3a35ddd1151277f27a3dd21114198344ee5786646d0e25f1d9f758c0", "mediaType": "text/csv"},
-    {"path": "charts/cost-breakdown-by-scenario.png", "bytes": 46320, "sha256": "0fc4a58acb252c7d0b117f45c92cc0498b1495da1443a51e34d4baa6b2c6cb8d", "mediaType": "image/png"},
-    {"path": "charts/cpu-utilization-by-policy.png", "bytes": 65351, "sha256": "1fb8ecf85293fa8ab2df1ea4ece624f199c9e6dc44eaddaa04cf72bc566ce93a", "mediaType": "image/png"},
-    {"path": "charts/execution-time-by-policy.png", "bytes": 51081, "sha256": "3152d115c33417a951cacd4a785ac1c4827a31554d9e0ccc0fa91dccb25f0be7", "mediaType": "image/png"},
-    {"path": "charts/host-utilization-by-policy.png", "bytes": 58239, "sha256": "ad928fc25b40a69d2a0111f6ac44f7edf82ec56848ebbaf38a2a356cf3a950ec", "mediaType": "image/png"},
-    {"path": "charts/makespan-by-policy.png", "bytes": 64621, "sha256": "fa3265a6f76d0cefeac746d663a0ecb2836411c0abd386f3449127bcc026bbe4", "mediaType": "image/png"},
-    {"path": "charts/success-rate-by-policy.png", "bytes": 64300, "sha256": "7400c3be854b9ec188bf6263dbde20050a40a29a28f8919a0fe49260d4e490e0", "mediaType": "image/png"},
-    {"path": "charts/throughput-by-policy.png", "bytes": 71801, "sha256": "a70b688f7a57879e8c68d3971ac006b29adaba119dc6ccfc5e1a3b87dd685409", "mediaType": "image/png"},
-    {"path": "charts/total-cost-by-policy.png", "bytes": 50956, "sha256": "d895cf117d334f1b0d185ce8b5a945f5dd8bc9654a5f4b5342bed316f3b10871", "mediaType": "image/png"},
-    {"path": "charts/waiting-time-by-policy.png", "bytes": 44751, "sha256": "ad1e4e39f450d8280d58d1a2aacc0fdea2c76f508ecdcc12bb0aff8c4b430c2b", "mediaType": "image/png"},
-    {"path": "cost-comparison.csv", "bytes": 2702, "sha256": "36a8ce6c39c53d573a2275ae07b0e4297bd404b342c17b6fa8cff08da54f0ff8", "mediaType": "text/csv"},
-    {"path": "cost-per-vm.csv", "bytes": 30964, "sha256": "b7148cc60e9ef45910b763cd20fb381fd340c07bef128ff359223c1f80601a00", "mediaType": "text/csv"},
-    {"path": "departments.csv", "bytes": 1406, "sha256": "eefc0144ed6f5e2b5a7f3f7b9a09456f3913608187485fd30e46472d08fbf4f9", "mediaType": "text/csv"},
-    {"path": "diagrams/company-organization.drawio", "bytes": 7389, "sha256": "b4f5d8b76bb17f76eb647a2fb62d94e7ce3a46c0e1972460004769350924a26d", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/company-organization.png", "bytes": 76848, "sha256": "3f0ed3f70724c0f6d2c2f35b7059cdbb391293aa4926b74167b0dc391d8e5b8a", "mediaType": "image/png"},
-    {"path": "diagrams/company-organization.svg", "bytes": 9405, "sha256": "cc53f314aac3365f903e127e3a8381c994e77f661c05e623e540db3323f008a5", "mediaType": "image/svg+xml"},
-    {"path": "diagrams/datacenter-architecture.drawio", "bytes": 6118, "sha256": "010bba356e59cbda18323195bf33c6422d262ed07de395333d33959bf49f3f51", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/datacenter-architecture.png", "bytes": 64265, "sha256": "3564c89a0609dee95fe207ff50d9438b8478f9f78f5d2646c11ab2fd128198f7", "mediaType": "image/png"},
-    {"path": "diagrams/datacenter-architecture.svg", "bytes": 8836, "sha256": "42f21c75969577e732e896a0444e8e5e63a351ed5ced622ff95016ba96c944c3", "mediaType": "image/svg+xml"},
-    {"path": "diagrams/experiment-methodology.drawio", "bytes": 6683, "sha256": "c8f4795161fc9250bb958653c254e879dfa34d634b9068875129173fc997fb6f", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/experiment-methodology.png", "bytes": 70285, "sha256": "807958c90c158e1257407619a5be3b339648040950553c4157ad2500b1504707", "mediaType": "image/png"},
-    {"path": "diagrams/experiment-methodology.svg", "bytes": 6499, "sha256": "e591f60dd063b4a4aeb3a1002f33ef6b6d129846e9aa9081dbd4ebe5cb8dcc30", "mediaType": "image/svg+xml"},
-    {"path": "diagrams/network-topology.drawio", "bytes": 10340, "sha256": "8b0a4ec1e24637d98a82acaf7804ab8c7fbed2f28b5839e25d60b67a0f17de6f", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/network-topology.png", "bytes": 77530, "sha256": "d1d3a72686f32947d8264c78b1146893745399277c15f572aeb81b17c26584ac", "mediaType": "image/png"},
-    {"path": "diagrams/network-topology.svg", "bytes": 12997, "sha256": "ba83e62739e42c738319a460ec949aa070595a3619b636a83839b675b83ea719", "mediaType": "image/svg+xml"},
-    {"path": "diagrams/scheduling-workflow.drawio", "bytes": 7073, "sha256": "9fd1c20225ad0af55eeb5d0025afc802f30426e98c81fe6a71f37608e1bfd23d", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/scheduling-workflow.png", "bytes": 65620, "sha256": "0131c36383ccfa1e3b9e64bda4232e05e531e678999da635f039548ef5814ea5", "mediaType": "image/png"},
-    {"path": "diagrams/scheduling-workflow.svg", "bytes": 8572, "sha256": "78198efe08a257cbf1764b4b2e556a67007a48f4da6c86947aa81d64b9c3b3e3", "mediaType": "image/svg+xml"},
-    {"path": "diagrams/vm-placement.drawio", "bytes": 11605, "sha256": "db9ebf5a8e5f156003c10aae9ec8549c5cc60cd8b77849b5f171e8c326b331ce", "mediaType": "application/vnd.jgraph.mxfile"},
-    {"path": "diagrams/vm-placement.png", "bytes": 68561, "sha256": "91885e39576ad1d84f4dbb1cf172d0e0dc90fd4980b3ec8d6e610cb7991cd3c3", "mediaType": "image/png"},
-    {"path": "diagrams/vm-placement.svg", "bytes": 11127, "sha256": "00f47a26ef7cf6494a8aa4acd34ed72cd1506033f558d06666b22d172103aabf", "mediaType": "image/svg+xml"},
-    {"path": "employees.csv", "bytes": 3208, "sha256": "41c73055e2a29a8cb68669c50aef1bb5f49d2e8eadbb71a325931a1f23d09e32", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-BF-SS/cloudlets.csv", "bytes": 416558, "sha256": "1f786e1d7618e789519c45f3c4d9292471dd7f73246c61460a6fe68103f76adb", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-BF-SS/run.log", "bytes": 360, "sha256": "88ebbd080eea88f7303251b6d09f3816dfa4782baa1ff155479793af4b6b38df", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-HIGH-BF-TS/cloudlets.csv", "bytes": 408866, "sha256": "262cfe9f04c2f04c27035efa5f378173c1171636462983841c377a65ee1349f1", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-BF-TS/run.log", "bytes": 359, "sha256": "5054505ab63c76328a8d86d901ba0e80af63f558102c3de53c7850c3a6918a87", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-HIGH-FF-SS/cloudlets.csv", "bytes": 419558, "sha256": "a0e2ffad819b3a89a0c8f7e6014e4db6b12865588c731387f4ad2982be5f4aa3", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-FF-SS/run.log", "bytes": 361, "sha256": "06a1f854a88514690bbf78553752f58a45847954f6fcf5d64dd7338cd7f30443", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-HIGH-FF-TS/cloudlets.csv", "bytes": 411866, "sha256": "db29b68849f158a66029bf714527da9977ec5c8e2c7083f6504179ac926ca0ce", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-FF-TS/run.log", "bytes": 360, "sha256": "9a4cc65f019eef0818fa6846e3821de85d1b322891c0183688c1871fb0ad3b56", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-HIGH-WF-SS/cloudlets.csv", "bytes": 419558, "sha256": "9e5f21c2ae4b41e7f6a9de7a84b55038175285c4dbee067c260bc086fe373f8f", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-WF-SS/run.log", "bytes": 361, "sha256": "0dc06a76338fc963c04ec1f0be0f613c424835b641d679ffc10fd480065ac4a5", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-HIGH-WF-TS/cloudlets.csv", "bytes": 411866, "sha256": "0e31040fda21f1d912edfb192a7eb9fdcd38ca7212404e5c8c06413b1b42ee76", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-HIGH-WF-TS/run.log", "bytes": 360, "sha256": "546798a219ef3a19f412ee2ef2217798e9a450fbb9c74af547281ef1ae7ea0b2", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-BF-SS/cloudlets.csv", "bytes": 141226, "sha256": "ac30a4cc9ee0d285daeff9e60fc64b47058a3fd6cb8c55920e4d309227a4fa9e", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-BF-SS/run.log", "bytes": 362, "sha256": "d2544f7543fcc38fbe8c656bce6a5963ef20c50f1eca96345ca62beff65f0336", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-BF-TS/cloudlets.csv", "bytes": 138880, "sha256": "581d082088bd606b5dcbb0e89cdd71557978db2681b32d410025ca476c4045ec", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-BF-TS/run.log", "bytes": 362, "sha256": "e13050685ca3d48e62021ec0fd40008e52603e19026597ae2b9b0d785a7859cf", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-FF-SS/cloudlets.csv", "bytes": 142226, "sha256": "2ac3950aba78d5e946f53807ea72609c9ca9e5118a23eb1a53646764e81586a7", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-FF-SS/run.log", "bytes": 363, "sha256": "af10b2e521acee0736d1a52ee237a196321776053fb5cf246f3d56a76c7d15ee", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-FF-TS/cloudlets.csv", "bytes": 139880, "sha256": "5fb89d107014bea51305b5a51120b8e7cb6bb4a3a39023f42338b02fb52dcd43", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-FF-TS/run.log", "bytes": 363, "sha256": "16020eae8a71a91861ceb9ced640a81374a8d7d54f91fdf4e17c5db07139a023", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-WF-SS/cloudlets.csv", "bytes": 142226, "sha256": "9566e7dd1266ad06c53455fc881339491e6e9e21608be868f5d1a453d37ea10c", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-WF-SS/run.log", "bytes": 363, "sha256": "c4812d46fca31e639fd3f4af795551c0d1f73087a8572933b6382f48d22c9b16", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-NORMAL-WF-TS/cloudlets.csv", "bytes": 139880, "sha256": "765213101817b085b86142831c037ef6f127f45de483ad3a6e1c3a92e4977a1e", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-NORMAL-WF-TS/run.log", "bytes": 363, "sha256": "2dff15005ee931c824c723b3c9f8784ef4764275e6aa60da51cc0759a018578b", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-BF-SS/cloudlets.csv", "bytes": 697867, "sha256": "55e02ed70ec4441307c87cb36baaa9af7269f73c6ca82c150332a112743fac52", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-BF-SS/run.log", "bytes": 361, "sha256": "9f34483be880c0f3a64bb841a50ff87aacfc11d77594fa21933eb0545ca0b04f", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-BF-TS/cloudlets.csv", "bytes": 684420, "sha256": "653209e07c7ebc39073664a34fec6c67cb01d71a506c3557df79f3208dff6367", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-BF-TS/run.log", "bytes": 360, "sha256": "abd41eec6b8fb213713359e462aea3b5a80263d414f2c975df4ef326bff8a356", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-FF-SS/cloudlets.csv", "bytes": 702867, "sha256": "24bde43a836c33a428144963dfa10a3e1eaa49c72e16811307ad7eea7f0bbbff", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-FF-SS/run.log", "bytes": 362, "sha256": "9a5201fd4e48caf215d8405a16c241a568732e7f1ce5de973806100b62cea51b", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-FF-TS/cloudlets.csv", "bytes": 689420, "sha256": "42b2c2767b20627098eb654917144c12ca72cae47086941893db30ca20ec66e3", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-FF-TS/run.log", "bytes": 361, "sha256": "519602e9794047f81e34113557d5cd20aa212bce85510c6c96730a7888bb78ef", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-WF-SS/cloudlets.csv", "bytes": 702867, "sha256": "2d017b3643f890dbe12f509f0ea3c87d024ba4b0ac02c7cca279c8f17a6f4b6e", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-WF-SS/run.log", "bytes": 362, "sha256": "c31a3dce2e8c27b7263cc6942c0dfecba7d1db2e3097a43bd640fffb441ad680", "mediaType": "text/plain"},
-    {"path": "experiments/EXP-PEAK-WF-TS/cloudlets.csv", "bytes": 689420, "sha256": "472bc392a13454fb4bc7a2175ba29943cd0e4e974c8e09461f8a5049418615f3", "mediaType": "text/csv"},
-    {"path": "experiments/EXP-PEAK-WF-TS/run.log", "bytes": 361, "sha256": "a740f207617946df62608945a2470a52840ff30ea10c8ec6bef859313d8e93f6", "mediaType": "text/plain"},
-    {"path": "high-load.csv", "bytes": 2487407, "sha256": "a4a1876987d6afce4838216ba66d33316da15c67cea7ac1b25b22d901ee01e1c", "mediaType": "text/csv"},
-    {"path": "host-inventory.csv", "bytes": 228, "sha256": "2f63eba69bdd08f607ba57874afc9d79ae8988578a9cd2906dbcd539679d3ece", "mediaType": "text/csv"},
-    {"path": "host-utilization.csv", "bytes": 7174, "sha256": "5bcd343bfa06b9349571dd68fbf04acb9b59165de2be0c4bca9955b5667d4009", "mediaType": "text/csv"},
-    {"path": "network-topology.csv", "bytes": 780, "sha256": "3ccf212ea68fbd08e044d6956e3bc26e6ed4122434d9296884ec96e06304d512", "mediaType": "text/csv"},
-    {"path": "normal-load.csv", "bytes": 843453, "sha256": "aa740bf7ad050bc58a92726afb0f122f57770f34319b39daed860c075d759ba6", "mediaType": "text/csv"},
-    {"path": "peak-load.csv", "bytes": 4165996, "sha256": "33b34bcce2d1dbb3b09c0fd786ef2fb8ffe82eb8d6dcd7d3eeb93148364fba49", "mediaType": "text/csv"},
-    {"path": "performance-comparison.csv", "bytes": 4032, "sha256": "1537e981e8e6456bb59106b45de3089a3d4a73693833128bad0927cb8121ceb7", "mediaType": "text/csv"},
-    {"path": "reports/CyberAgent-CloudSimulation-Report-AR.html", "bytes": 31401, "sha256": "aa6555324d1486b5146fc7e0577cd2ecb574bee454da22684889b7001a249548", "mediaType": "text/html"},
-    {"path": "reports/CyberAgent-CloudSimulation-Report-AR.pdf", "bytes": 1239588, "sha256": "fb112bfaf70e29407931c587bcb183080054b9ea12d145eb1fd6b1e90c80ea6f", "mediaType": "application/pdf"},
-    {"path": "reports/CyberAgent-CloudSimulation-Report-EN.html", "bytes": 27526, "sha256": "ca918de4624dc47b57338147763265244fc4e62539ba37331f564c31edfd1ecd", "mediaType": "text/html"},
-    {"path": "reports/CyberAgent-CloudSimulation-Report-EN.pdf", "bytes": 1201155, "sha256": "8319cd73556be25246c4008713dbaf512eee11fef403ea424ecffd8cfb92165a", "mediaType": "application/pdf"},
-    {"path": "vm-inventory.csv", "bytes": 1118, "sha256": "7ad188ac093337e5370d026197041c64061ca352049621e58130cebf395d030c", "mediaType": "text/csv"},
-    {"path": "vm-placement.csv", "bytes": 18031, "sha256": "aec991e44deee4b5135db0bb7291681203fb35640f1688dbeedb7ac97de7b93a", "mediaType": "text/csv"},
-    {"path": "workload-distribution.csv", "bytes": 4147, "sha256": "33d54abe0a3b00876d5698e1718643c6475dadc72341bf65aa7622b7c90bd741", "mediaType": "text/csv"}
+    {
+      "path": "README.md",
+      "bytes": 1739,
+      "sha256": "44c5fc3adbab9ee9017736030e8a1b8d1262acf9b2185949796a545f8c5502ea",
+      "mediaType": "application/octet-stream"
+    },
+    {
+      "path": "all-cloudlet-results.csv",
+      "bytes": 8801572,
+      "sha256": "d3d470505c42e3d387290e5fc6998e89946a803e9717a83a7e006be450c39829",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "baseline-vs-optimized.csv",
+      "bytes": 1511,
+      "sha256": "c6374a57af5db394ec126656cb7558f728d72e496996f1a5de2136f3e85a6b36",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "charts/baseline-vs-optimized-cost.png",
+      "bytes": 54040,
+      "sha256": "a7760b09b85560a68d9dcc3bf667a3602b0cfec7f59583fe60518e532d7e10f3",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/baseline-vs-optimized-makespan.png",
+      "bytes": 49637,
+      "sha256": "ae34a2bc836d6be721546b1f73f50b82c56a1dde2ec354598c6585a45615f049",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/baseline-vs-optimized-waiting.png",
+      "bytes": 45968,
+      "sha256": "bc5e46f005fbc285ab36d75edfb5f4b4537a3121d8d78fa4a822181280424a2e",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/cost-breakdown-by-scenario.png",
+      "bytes": 50630,
+      "sha256": "059140f376de62e01cc2b5b3ee9c061bb232e076d25753170073d905820602c3",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/cpu-utilization-by-policy.png",
+      "bytes": 65570,
+      "sha256": "50c9109c8201b340aae4d2a82fd9c0bce5c0c4b7aba5833d87c115fa21a0f298",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/execution-time-by-policy.png",
+      "bytes": 51041,
+      "sha256": "abfdf1e3f235e4799f475c47468888225ed7e20bb5d37342ff16ed8b45c44a08",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/host-utilization-by-policy.png",
+      "bytes": 55147,
+      "sha256": "ea3ae5825003cb08239b77d98c2aa7aaddb029c1dd7f26e4b2e66dbb627a0cdf",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/makespan-by-policy.png",
+      "bytes": 63512,
+      "sha256": "85c85ab5ca544517fc81329af599870c73a63aadc437a9ee729544a09734f1f4",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/success-rate-by-policy.png",
+      "bytes": 64300,
+      "sha256": "7400c3be854b9ec188bf6263dbde20050a40a29a28f8919a0fe49260d4e490e0",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/throughput-by-policy.png",
+      "bytes": 71467,
+      "sha256": "0f2748487de177c0f01d5a45ce41078f544dd119631cf4e6d64df7a422273933",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/total-cost-by-policy.png",
+      "bytes": 56330,
+      "sha256": "d5b7be9bf2c601bc8f646711fd3d25fd0d502793a81e7ac88a97eb8408fce17b",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/vm-measured-cost-per-cloudlet.png",
+      "bytes": 53783,
+      "sha256": "a028e925922ac96a7630dfcd0290a5897fb8b8b16856050a367dfa33897c6086",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/vm-reservation-cost-per-hour.png",
+      "bytes": 54945,
+      "sha256": "0693a8b76757425ed4d8d4042454af5a020c91e4bdb00ee8813dde59f64fbd70",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "charts/waiting-time-by-policy.png",
+      "bytes": 56824,
+      "sha256": "9213492ce9ff5a799ac916db9122146c0967b8e2d9d0c9f2e9a4710698ddd573",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "cost-comparison.csv",
+      "bytes": 2714,
+      "sha256": "0049f2494d6861fc4bb18134b2761bf9941bc1a96f2607203dfb6a89d1392d22",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "cost-per-vm.csv",
+      "bytes": 31072,
+      "sha256": "75dc2a06466981f48b2a3cc59dab86434778932ee7a81881734963334b9bb14e",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "departments.csv",
+      "bytes": 1406,
+      "sha256": "eefc0144ed6f5e2b5a7f3f7b9a09456f3913608187485fd30e46472d08fbf4f9",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "diagrams/baseline-vs-optimized.drawio",
+      "bytes": 7786,
+      "sha256": "dcf39be053d57d1bdbd95106729e2913c265704915a7658aa689fa77d046d608",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/baseline-vs-optimized.png",
+      "bytes": 91273,
+      "sha256": "87c5d5fc0cbe055d04c47a28ff9a27dfb04a7a0d7dd33b5d65497f37d036564e",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/baseline-vs-optimized.svg",
+      "bytes": 10657,
+      "sha256": "f81ee9759e77835d2759a36ea091d45f804d954499be1e9ca536c2738868834d",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/company-organization.drawio",
+      "bytes": 7389,
+      "sha256": "92594862be6ab9b46f7961e99b85e52477d39d0dd8545345f32f02fedecbc102",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/company-organization.png",
+      "bytes": 76848,
+      "sha256": "3f0ed3f70724c0f6d2c2f35b7059cdbb391293aa4926b74167b0dc391d8e5b8a",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/company-organization.svg",
+      "bytes": 9405,
+      "sha256": "cc53f314aac3365f903e127e3a8381c994e77f661c05e623e540db3323f008a5",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/datacenter-architecture.drawio",
+      "bytes": 6118,
+      "sha256": "d2797c34d3d634512e570cd8bbd2f456ca20e77372b7666dd3df5f69b8ab5b45",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/datacenter-architecture.png",
+      "bytes": 64265,
+      "sha256": "3564c89a0609dee95fe207ff50d9438b8478f9f78f5d2646c11ab2fd128198f7",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/datacenter-architecture.svg",
+      "bytes": 8836,
+      "sha256": "42f21c75969577e732e896a0444e8e5e63a351ed5ced622ff95016ba96c944c3",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/experiment-methodology.drawio",
+      "bytes": 6684,
+      "sha256": "6b887505f2adc401a14939ac9b3c349699710bb5946141438e6afbcbe71b1549",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/experiment-methodology.png",
+      "bytes": 70220,
+      "sha256": "eee50a2c7f504bb252a4624f046f572823fd9a2f7fddb7f5f28a944ced836435",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/experiment-methodology.svg",
+      "bytes": 6500,
+      "sha256": "a1ad7b9289c79dc0ea76827c8addedfbe81bbd99c5e1f1a1026b5df66a967e0a",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/network-topology.drawio",
+      "bytes": 10340,
+      "sha256": "37f35533ca76025eb9539a0610c51e5e8af0a3107cc64e94f1df6118e1ebda76",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/network-topology.png",
+      "bytes": 77530,
+      "sha256": "d1d3a72686f32947d8264c78b1146893745399277c15f572aeb81b17c26584ac",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/network-topology.svg",
+      "bytes": 12997,
+      "sha256": "ba83e62739e42c738319a460ec949aa070595a3619b636a83839b675b83ea719",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/network-two-plane.drawio",
+      "bytes": 6394,
+      "sha256": "65849b3c1b096228ab341b10db6bc7726120accda7fb63cb6c9c6cbaffb9c70b",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/network-two-plane.png",
+      "bytes": 89279,
+      "sha256": "90b79a632939154e43873532e593844dacdd2b0fe57039e3cf2dfe120041ad92",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/network-two-plane.svg",
+      "bytes": 8733,
+      "sha256": "41fb11d4a9da21ab6c07dba567c53a4cf32ae045d6e92cc25aee0903beae329a",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/scheduling-workflow.drawio",
+      "bytes": 7073,
+      "sha256": "da538f5b5481bb03f2a573e5121a81bc3f04c83536861a0ced21894ae315512d",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/scheduling-workflow.png",
+      "bytes": 65620,
+      "sha256": "0131c36383ccfa1e3b9e64bda4232e05e531e678999da635f039548ef5814ea5",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/scheduling-workflow.svg",
+      "bytes": 8572,
+      "sha256": "78198efe08a257cbf1764b4b2e556a67007a48f4da6c86947aa81d64b9c3b3e3",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/vm-configuration-comparison.drawio",
+      "bytes": 9772,
+      "sha256": "e47082475aa44ba27cee8250f5459b86d7d3277984a6be1a9deaa7372e7c1295",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/vm-configuration-comparison.png",
+      "bytes": 98828,
+      "sha256": "578b1799edd86be1b55bcfb06e7e2085cb4f726833a8d08ca684a860720ec4fb",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/vm-configuration-comparison.svg",
+      "bytes": 14167,
+      "sha256": "f68a59d0c88908f5f33a0fb36b6d8f7659e36eb92b207009769a1ecb2129a3b4",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "diagrams/vm-placement.drawio",
+      "bytes": 11605,
+      "sha256": "0b28a17af9998fb4bfbfcfffa3d48a13319a386ae0249551e09588b34d8ea106",
+      "mediaType": "application/xml"
+    },
+    {
+      "path": "diagrams/vm-placement.png",
+      "bytes": 68561,
+      "sha256": "91885e39576ad1d84f4dbb1cf172d0e0dc90fd4980b3ec8d6e610cb7991cd3c3",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "diagrams/vm-placement.svg",
+      "bytes": 11127,
+      "sha256": "00f47a26ef7cf6494a8aa4acd34ed72cd1506033f558d06666b22d172103aabf",
+      "mediaType": "image/svg+xml"
+    },
+    {
+      "path": "employees.csv",
+      "bytes": 3208,
+      "sha256": "41c73055e2a29a8cb68669c50aef1bb5f49d2e8eadbb71a325931a1f23d09e32",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-BF-SS/cloudlets.csv",
+      "bytes": 489947,
+      "sha256": "e4f384e6df7fbc8e09167021cbcacf653a3bdc99eafd591fbd46d841ec154cf0",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-BF-SS/run.log",
+      "bytes": 362,
+      "sha256": "a1ee19f7913c56bfea6fdcaa2f570ee08894b2764b84a840af4cb3515af0eb11",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-HIGH-BF-TS/cloudlets.csv",
+      "bytes": 480484,
+      "sha256": "e1d2be3af8f4a1d26d11df4823ea9851918c12efc0274003afa6891b8310ec70",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-BF-TS/run.log",
+      "bytes": 361,
+      "sha256": "05381fcd60271b447087fc44d268d120a668dbceaa0893ca9eca210d23f965d0",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-HIGH-FF-SS/cloudlets.csv",
+      "bytes": 492947,
+      "sha256": "d747bbef6c80f430def7189cf61e532c1ec9d90720c42ea180eb020f4a0a5f4a",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-FF-SS/run.log",
+      "bytes": 363,
+      "sha256": "830acbb7b92db9d4e39250f25a38c89c25182747d625058156fda993f5617e86",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-HIGH-FF-TS/cloudlets.csv",
+      "bytes": 483484,
+      "sha256": "70e405c44f0c292e2188054a50fea943f94f22087dda3b04f6c564d63267a51f",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-FF-TS/run.log",
+      "bytes": 362,
+      "sha256": "431385488fe85ac3aaca5787cfa98fb44c7a7af91df1a42b9dcdb4637484a2c4",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-HIGH-WF-SS/cloudlets.csv",
+      "bytes": 492821,
+      "sha256": "eeae32aa088ba04011a1907ea3a2fbb870f970e35dec8367787663dcad9d04e4",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-WF-SS/run.log",
+      "bytes": 363,
+      "sha256": "e5ec5686ca54e8e8508a968b53b74e816b940b36d2e0f5a920e067cc073edf50",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-HIGH-WF-TS/cloudlets.csv",
+      "bytes": 483484,
+      "sha256": "19c328f3197714aba0a17886e8f3745ddd42642544891f7ef6530bfab56b3493",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-HIGH-WF-TS/run.log",
+      "bytes": 362,
+      "sha256": "a33d2ef1133a6f2f15291fd6b14e6f81c824ef09e945794859dc5299e57d836b",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-BF-SS/cloudlets.csv",
+      "bytes": 165180,
+      "sha256": "c5e8f2f38bcdd13b529a71176181e869e6fbb382ec83a7d67146e57a79853cbc",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-BF-SS/run.log",
+      "bytes": 363,
+      "sha256": "645d1dd0af34d4521b5f3083bb56754f3473ffa51efc5844fa3e75f507d6235e",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-BF-TS/cloudlets.csv",
+      "bytes": 162518,
+      "sha256": "f0902435715fa6d34b996d6894381ee27cdcb70bce36aa3f9d2fdd12aa23d6d0",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-BF-TS/run.log",
+      "bytes": 363,
+      "sha256": "029ef01b6f5f1480bbe2a604313f77e9000676358610e874820b0feb182aae2b",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-FF-SS/cloudlets.csv",
+      "bytes": 166180,
+      "sha256": "ca8cf3d87a3245052574685fa8a3028a4749da02c4bea294dae7c37d7e6ed03f",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-FF-SS/run.log",
+      "bytes": 364,
+      "sha256": "5d1c715334a7b829497e1ec8ccdd1ee798302e6cba49e20f594c19efd2431107",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-FF-TS/cloudlets.csv",
+      "bytes": 163518,
+      "sha256": "35bbc44b5736f052f2c0260b476f73ecb9359d60bb2bd41ec7a84f796b114963",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-FF-TS/run.log",
+      "bytes": 364,
+      "sha256": "8cfdcf33f2551cbcbad3557a54d5290541c74f0ce47a651faf5e264df6bf180c",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-WF-SS/cloudlets.csv",
+      "bytes": 166202,
+      "sha256": "594e82f6978fcef98ce04836f3221c51fa8a08e031c24ba99ad5120a69a785ea",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-WF-SS/run.log",
+      "bytes": 364,
+      "sha256": "9f31f12e7052c51469bc740e532c531dcbbf401f63a6e804f42d15c4587a5dcb",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-WF-TS/cloudlets.csv",
+      "bytes": 163518,
+      "sha256": "9e2e05779b80e505194fcac7510e3a5274a0300bb2b8cdc3b501f8b0086aee9e",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-NORMAL-WF-TS/run.log",
+      "bytes": 364,
+      "sha256": "1d4da917639de769021f4b1fbc1ecf99a55f9187a55022f19e520299d9bf6b0e",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-BF-SS/cloudlets.csv",
+      "bytes": 820806,
+      "sha256": "6eca9753c8064a48cc826f72d5d738b35e6182715959f6fb23b8f3d43ad64e7c",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-BF-SS/run.log",
+      "bytes": 362,
+      "sha256": "5af8e9ada583f6d65fcaff1fa6775e497afbbaedf2786b4ffe602670322e58f2",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-BF-TS/cloudlets.csv",
+      "bytes": 804103,
+      "sha256": "62b8a2f8d8b94a68c179dcc85fbf325026d6e84e7f2c64be3850cefc453d4bc8",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-BF-TS/run.log",
+      "bytes": 361,
+      "sha256": "bc062d91d7102709e5c776d972e58fdd83f9b4e9c223be3c858d3f14f218961f",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-FF-SS/cloudlets.csv",
+      "bytes": 825806,
+      "sha256": "3c623e038abbde0a31f272c0e57bd11541e12a642968af770f2eb0e8d85b811b",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-FF-SS/run.log",
+      "bytes": 363,
+      "sha256": "cab77c7a4ff2de4c81940a07a48163d6766b9f1ec07a1120d49df84d2fb2c3ea",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-FF-TS/cloudlets.csv",
+      "bytes": 809103,
+      "sha256": "f208ca60cff5c56864220130e08f20ca2b30d828ab1cd3a2c4ba8eca22d09a4a",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-FF-TS/run.log",
+      "bytes": 362,
+      "sha256": "5684fc5f0273d172bca31ebc2808e61a4852cb979f8852c31a2923a31fb10e28",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-WF-SS/cloudlets.csv",
+      "bytes": 825547,
+      "sha256": "96229226aeab12504a8a39e765698480d20bcfb4afe7ef63da9253bb3e02faed",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-WF-SS/run.log",
+      "bytes": 363,
+      "sha256": "a0298860a8396bc08aad873d45d03ec614fa071b398b144955240f8cfb2f2419",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "experiments/EXP-PEAK-WF-TS/cloudlets.csv",
+      "bytes": 809103,
+      "sha256": "5964f626b63c81920a4443e2dd063b6f65ddca99c7dc89ae673c46739757d4be",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "experiments/EXP-PEAK-WF-TS/run.log",
+      "bytes": 362,
+      "sha256": "da29fd55be78d793ab8e93d1b0ea32fcd5c4b5b4e47751fbdfa5313f6b04b893",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "high-load.csv",
+      "bytes": 2922232,
+      "sha256": "10e2f7fec7116e9fba3118a7d74c9e226213d881e9ebef1513b944260947de78",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "host-inventory.csv",
+      "bytes": 228,
+      "sha256": "2f63eba69bdd08f607ba57874afc9d79ae8988578a9cd2906dbcd539679d3ece",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "host-utilization.csv",
+      "bytes": 7217,
+      "sha256": "f9f81c1d78e5b424b620e2855c80e2ba38b3b632df797f53c95382ef0931a70a",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "network-topology.csv",
+      "bytes": 780,
+      "sha256": "3ccf212ea68fbd08e044d6956e3bc26e6ed4122434d9296884ec96e06304d512",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "normal-load.csv",
+      "bytes": 986181,
+      "sha256": "e61f03020ec480f8b37e3a72a4458ebe7ae8371207dee45be32f2ba1ef14e944",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "peak-load.csv",
+      "bytes": 4893533,
+      "sha256": "871a07cb02b377df25a3721f2ecf579d178d565aa8c80b0336e8fbe43d5e10d0",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "performance-comparison.csv",
+      "bytes": 4053,
+      "sha256": "e6d546d088a70a15b0cf21cc9f5588ac4fb69bb151186c12f5868151ad773b57",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "pipeline-summary.txt",
+      "bytes": 833,
+      "sha256": "40afdb938dd390110892eec455a6547f74740646e29b8f83996233762ba3d832",
+      "mediaType": "text/plain"
+    },
+    {
+      "path": "reports/CyberAgent-CloudSimulation-Report-AR.html",
+      "bytes": 42889,
+      "sha256": "f30560ce2207d8174f7c23962c0f0bd14deae142fcd3e81dee99bbbd628199ec",
+      "mediaType": "text/html"
+    },
+    {
+      "path": "reports/CyberAgent-CloudSimulation-Report-AR.pdf",
+      "bytes": 2665271,
+      "sha256": "7517c6391333b8ff6f9221f8e3e566368bc8a4e022f03c41c519d309dfea0e37",
+      "mediaType": "application/pdf"
+    },
+    {
+      "path": "reports/CyberAgent-CloudSimulation-Report-EN.html",
+      "bytes": 37484,
+      "sha256": "896a1344d0fdbd5f6e692eacb47332d29c51df9a907a1db00c747f984b808871",
+      "mediaType": "text/html"
+    },
+    {
+      "path": "reports/CyberAgent-CloudSimulation-Report-EN.pdf",
+      "bytes": 2610112,
+      "sha256": "3b87a0662d215a9d3f0541acccf1efc927cf9ff093843334fac477e17a5f96f7",
+      "mediaType": "application/pdf"
+    },
+    {
+      "path": "reports/screenshots/01-cli-help.png",
+      "bytes": 58368,
+      "sha256": "b6dbf4a5c3ce0f66c4111642a687dd49ec153c7b1d886dc328a7e0c9ecb072b9",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "reports/screenshots/02-experiments-complete.png",
+      "bytes": 633397,
+      "sha256": "304178293f63f19d2e19b8abd653eeee2ac997efba6903d1855d491b3d4ec4b2",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "reports/screenshots/03-validation-pass.png",
+      "bytes": 23104,
+      "sha256": "af017621bbe69f43cd3c5c7749b87a705be1428cf1131caae054a4aa32c37175",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "reports/screenshots/04-report-view.png",
+      "bytes": 694947,
+      "sha256": "c1027b8a60ae3be44bc924b128bbfa919e875b854b63880b9d9ee0dc1ab26af9",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "reports/screenshots/05-baseline-vs-optimized.png",
+      "bytes": 81422,
+      "sha256": "88877bcd8be15272e2aa5e99133288a16459b2ee469d878321b9c59257e5201f",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "reports/screenshots/06-vm-comparison.png",
+      "bytes": 149269,
+      "sha256": "24ecee058e37d46a0fd341f9716d4019feaf4ef6ae3bf990cbf0978d79f3ee91",
+      "mediaType": "image/png"
+    },
+    {
+      "path": "vm-configuration-comparison.csv",
+      "bytes": 2998,
+      "sha256": "f4229b3ce320ffe56ef61a7c1083518b3fbfe73692075bc50d1e2d6590de6e33",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "vm-inventory.csv",
+      "bytes": 1118,
+      "sha256": "7ad188ac093337e5370d026197041c64061ca352049621e58130cebf395d030c",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "vm-placement.csv",
+      "bytes": 18031,
+      "sha256": "aec991e44deee4b5135db0bb7291681203fb35640f1688dbeedb7ac97de7b93a",
+      "mediaType": "text/csv"
+    },
+    {
+      "path": "workload-distribution.csv",
+      "bytes": 4147,
+      "sha256": "33d54abe0a3b00876d5698e1718643c6475dadc72341bf65aa7622b7c90bd741",
+      "mediaType": "text/csv"
+    }
   ]
 }

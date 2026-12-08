@@ -29,6 +29,10 @@ class CompanyFactoryTest {
         assertTrue(company.organizationalUnits().stream().allMatch(u -> u.employeeCount() == u.configuration().employeeCount()));
         assertEquals("Chief Executive Officer", company.executiveOffice().employees().get(0).role());
         assertFalse(company.departments().isEmpty());
+        assertFalse(company.companyType().isBlank());
+        assertFalse(company.businessModel().isBlank());
+        assertTrue(company.teams().contains("8"));
+        assertTrue(company.services().contains("API"));
     }
 
     @Test

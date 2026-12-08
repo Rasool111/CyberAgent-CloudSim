@@ -1,0 +1,104 @@
+طريقة تشغيل مشروع CyberAgent CloudSim
+=====================================
+
+المتطلبات:
+- Java 21 أو أحدث
+- Maven 3.9 أو أحدث
+- Google Chrome أو Chromium (اختياري، لتوليد ملفات PDF ولقطات الشاشة)
+- Python 3 (للتشغيل والتحقق فقط)
+
+المجلد:
+cd CyberAgent-CloudSim
+
+1) بناء المشروع وتشغيل الاختبارات
+--------------------------------
+mvn clean test
+
+يجب أن تنتهي الرسالة بـ BUILD SUCCESS. عدد الاختبارات الحالي 40 اختبارًا.
+
+2) إنشاء ملف JAR
+----------------
+mvn -q clean package
+
+الملف الناتج:
+target/cyberagent-cloudsim-1.0.0.jar
+
+3) تشغيل المحاكاة الكاملة
+-------------------------
+java -jar target/cyberagent-cloudsim-1.0.0.jar --config config --results results
+
+سيتم تنفيذ 18 تجربة (3 سيناريوهات × 3 سياسات تخصيص × 2 سياسة جدولة) و54,000 Cloudlet.
+تظهر النتائج في مجلد results/، ومنها:
+- all-cloudlet-results.csv
+- performance-comparison.csv
+- cost-comparison.csv
+- baseline-vs-optimized.csv
+- vm-configuration-comparison.csv
+- charts/
+- diagrams/
+- reports/CyberAgent-CloudSimulation-Report-EN.html و .pdf
+- reports/CyberAgent-CloudSimulation-Report-AR.html و .pdf
+- artifact-manifest.json
+
+إذا لم يكن Chrome مثبتًا، استخدم:
+java -jar target/cyberagent-cloudsim-1.0.0.jar --config config --results results --no-pdf
+
+4) التحقق من المخرجات
+----------------------
+python3 scripts/validate_delivery.py
+
+يجب أن تظهر رسالة تبدأ بـ:
+PASS: ...
+
+5) التقاط لقطات الشاشة (اختياري)
+--------------------------------
+بعد نجاح التشغيل والتحقق:
+python3 scripts/capture_screenshots.py --run-log run-output.log --results results
+
+تُحفظ اللقطات في مجلد screenshots/. لكي تُنسخ داخل تقرير HTML والـ manifest،
+أعد تشغيل المحاكاة مرة أخرى بعد التقاطها:
+java -jar target/cyberagent-cloudsim-1.0.0.jar --config config --results results
+
+ثم حدّث لقطة التحقق النهائية وأعد نسخ اللقطات إلى التقرير:
+python3 scripts/capture_screenshots.py --validation-only
+python3 scripts/refresh_report_screenshots.py
+python3 scripts/validate_delivery.py
+
+بديل أسرع إذا كان التشغيل الكامل قد انتهى بالفعل: أدخل اللقطات في تقرير HTML
+الموجود دون إعادة المحاكاة، ثم أعد توليد PDF والـ manifest:
+python3 scripts/embed_report_screenshots.py
+python3 scripts/refresh_report_screenshots.py
+python3 scripts/capture_screenshots.py --validation-only
+python3 scripts/refresh_report_screenshots.py
+python3 scripts/validate_delivery.py
+
+6) إنشاء دليل المشروع الشامل PDF
+--------------------------------
+بعد نجاح التشغيل والتحقق، أنشئ ملف PDF واحدًا يشرح المشروع من البداية إلى النهاية:
+python3 scripts/generate_project_guide.py
+
+الملف الناتج:
+CyberAgent-CloudSim-Project-Guide.pdf
+
+7) إعادة توليد كل المخرجات من الصفر
+------------------------------------
+rm -rf results
+mvn -q clean package
+java -jar target/cyberagent-cloudsim-1.0.0.jar --config config --results results
+python3 scripts/validate_delivery.py
+
+إذا أردت إعادة توليد اللقطات أيضًا:
+python3 scripts/capture_screenshots.py --run-log run-output.log --results results
+java -jar target/cyberagent-cloudsim-1.0.0.jar --config config --results results
+python3 scripts/capture_screenshots.py --validation-only
+python3 scripts/refresh_report_screenshots.py
+python3 scripts/validate_delivery.py
+
+ملاحظات:
+- التشغيل الكامل قد يستغرق وقتًا (حوالي 30-60 دقيقة حسب سرعة الجهاز؛ تجربتا Peak TimeShared هما الأبطأ).
+- لا تشغّل أكثر من نسخة محاكاة واحدة في الوقت نفسه على نفس مجلد results؛ فهي تكتب نفس الملفات وتفسد النتائج.
+- انتظر حتى تظهر رسالة اكتمال الـ 18 تجربة وإنشاء artifact-manifest.json قبل تشغيل المدقق.
+- لا تستخدم Cloudlet.getCost() في الحسابات؛ التكلفة تُحسب من CostCalculator.
+- التكلفة المباشرة لكل Cloudlet هي CPU + Bandwidth فقط، والعمود CostSemantics يوضح ذلك.
+- BRITE يمثل الـ control-plane، وحركة NetworkCloudlet تمر عبر switch fabric في CloudSim.
+- أسعار التكلفة توضيحية وقابلة للتعديل من config/application.properties وليست أسعار مزوّد سحابي.

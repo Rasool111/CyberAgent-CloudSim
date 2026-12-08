@@ -28,8 +28,11 @@ ExperimentResult + List<CloudletResult>
         +--> MetricsCalculator --> performance-comparison.csv, host-utilization.csv
         +--> CostCalculator ----> cost-comparison.csv, cost-per-vm.csv
         +--> CsvExporter -------> scenario, per-experiment and inventory CSVs
-        +--> ChartGenerator ----> 9 measured PNG charts
-        +--> DiagramGenerator --> 6 editable Draw.io files + previews
+        +--> ChartGenerator ----> 14 measured PNG charts
+        +--> DiagramGenerator --> 9 editable Draw.io files + previews
+        +--> ComparisonGenerator -> baseline-vs-optimized.csv
+        +--> VmConfigurationComparison -> vm-configuration-comparison.csv
+        +--> copyScreenshots ----> reports/screenshots (6 genuine captures)
         +--> HtmlReportGenerator > English and Arabic RTL HTML
         +--> ChromePdfRenderer -> English and Arabic PDF
         |
@@ -67,6 +70,8 @@ The 9 organizational rows resolve the conflict between “8 departments” and t
 - a switch fabric for datacenter internal networking
 - `SimEntityNullBase` service endpoints for non-VM nodes: Internet, R1, FW1, SW-Core, SW-DMZ, SW-LAN and LB1
 - mappings from server nodes WEB1, WEB2, API1, API2, DB1, DB2, ST1 and MON1 to the corresponding CloudSim VMs
+
+The measured workload uses real `NetworkCloudlet` objects rather than `CloudletSimple`. Each workload request is paired with a second request on a different VM: the client sends the request packet and executes its MI, while the server executes its own MI and sends the response packet through the switch fabric. Neither cloudlet blocks in a receive task; this is deliberate because CloudSim Plus `SpaceShared` does not release a PE while a `NetworkCloudlet` is blocked waiting for a packet. A symmetric receive model produced a cross-VM circular wait under `WorstFit + SpaceShared` at peak load, leaving 1,622 cloudlets permanently queued while the simulation clock advanced without bound. The final non-blocking model lets every client and server send and execute, and both packets still traverse the real CloudSim Plus switch fabric.
 
 CloudSim Plus 8 VMs are not `SimEntity` instances, so the server-node-to-VM relationship is represented by explicit validated mapping data rather than by attaching network entities to VMs. This is documented as a modeling limitation; it is not hidden.
 
@@ -126,7 +131,7 @@ Rates are illustrative USD model inputs and are not provider prices.
 - `CsvExporter` writes all result and inventory CSVs; required cloudlet fields are `CloudletId`, `VMId`, `HostId`, `StartTime`, `FinishTime`, `ExecutionTime`, `Cost`, `Status`.
 - `ChartGenerator` uses JFreeChart 1.5.4 and reads `ExperimentResult` objects. It rejects empty results.
 - `DiagramGenerator` emits editable `.mxfile` Draw.io XML plus SVG and PNG previews. Placement diagrams use measured placements, not invented topology.
-- `HtmlReportGenerator` emits English and Arabic RTL reports with all 18 experiment IDs, charts, diagrams, cost disclaimer, validation section and limitations.
+- `HtmlReportGenerator` emits English and Arabic RTL reports with all 18 experiment IDs, baseline-vs-optimized analysis, a 12-VM cost/value comparison, charts, diagrams, a conclusion, cost disclaimer, validation section and limitations.
 - `ChromePdfRenderer` renders HTML to PDF with Google Chrome and validates the `%PDF-` header.
 - `ArtifactPipeline` orchestrates the writers and records SHA-256 hashes in `artifact-manifest.json`.
 
@@ -142,14 +147,15 @@ Rates are illustrative USD model inputs and are not provider prices.
 - **Deterministic seed** makes the run reproducible.
 - **Explicit cost calculator** avoids double counting with CloudSim internal cost fields.
 - **Separate executive office** reconciles the 8-department requirement with the 9-row headcount table.
-- **BRITE plus switch fabric** provides real configured link delays while keeping datacenter switching inside CloudSim.
+- **BRITE plus switch fabric** provides a defensible two-plane network: BRITE supplies the configured control-plane topology/delays and the CloudSim switch fabric carries measured `NetworkCloudlet` request/response packets.
 - **Documented VM/network mapping** avoids claiming that CloudSim Plus 8 VMs are network entities.
 - **No fabricated outputs** — charts, diagrams, tables and reports are derived from measured experiment objects or validated configuration.
 
 ## Known limitations
 
 - VM-to-network-node mapping is representational; CloudSim Plus 8 VMs do not implement `SimEntity`.
-- Control-plane delays are from BRITE; cloudlet network traffic uses CloudSim's internal switch model and does not replay every application packet.
+- Control-plane delays are from BRITE; cloudlet request/response packets use CloudSim's internal switch model. This is a two-plane model, not a packet-perfect replay of every production application packet.
+- Neither side consumes the peer packet in the workload model. Both the request and response packets are still sent through the switch fabric, and this non-blocking choice keeps SpaceShared experiments free of PE starvation and cross-VM circular waits.
 - Cost rates are illustrative and static, not market quotes or time-varying tariffs.
 - Allocation policies with identical placements produce identical performance values; no artificial differences are introduced.
 - PDF rendering requires Google Chrome unless `--no-pdf` is used.

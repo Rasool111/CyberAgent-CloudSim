@@ -6,18 +6,18 @@
 - Deterministic workload generator with fixed seed `20261130`.
 - Full 18-experiment CloudSim Plus 8.0.0 matrix.
 - Per-cloudlet, comparison, cost, host-utilization, placement and inventory CSVs.
-- 9 result charts generated from measured experiment objects.
-- 6 editable Draw.io diagrams with SVG and PNG previews.
+- 14 result charts generated from measured experiment objects.
+- 9 editable Draw.io diagrams with SVG and PNG previews.
 - English and Arabic RTL HTML and PDF reports.
 - SHA-256 artifact manifest and independent validation script.
-- 29 JUnit tests covering configuration, company, topology, workloads, cost, scheduling, simulation, CSV, charts, diagrams, reports and pipeline behavior.
+- 40 JUnit tests covering configuration, company, topology, workloads, cost, scheduling, simulation, CSV, charts, diagrams, reports, network SpaceShared behavior and pipeline behavior.
 
 ## Planned next steps
 
 ### 1. Network fidelity
 
 - Map VM network effects to individual CloudSim network entities if the library version supports first-class VM endpoints.
-- Replay per-cloudlet input/output transfer events through the BRITE topology instead of relying only on datacenter switch fabric for application traffic.
+- Replay every application packet through the BRITE topology instead of using BRITE for control-plane delays and the CloudSim switch fabric for measured request/response packets.
 - Export per-link utilization from measured traffic.
 
 Priority: High. This would remove the main documented network modeling limitation.

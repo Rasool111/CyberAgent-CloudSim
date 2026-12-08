@@ -1,0 +1,68 @@
+COMMAND: java -jar target/cyberagent-cloudsim-1.0.0.jar
+
+02:47:12.178 INFO  c.c.cloudsim.CyberAgentApplication - CyberAgent Technologies: 50 employees, 8 departments, seed 20261130
+02:47:12.179 INFO  c.c.cloudsim.CyberAgentApplication - Results directory: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results
+02:47:12.230 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-FF-TS (1000 cloudlets)
+02:47:20.228 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-FF-TS: makespan=510.426 s, success=100.00%, cost=74.448024 USD
+02:47:20.228 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-FF-SS (1000 cloudlets)
+02:47:20.574 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-FF-SS: makespan=512.971 s, success=100.00%, cost=74.449699 USD
+02:47:20.574 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-BF-TS (1000 cloudlets)
+02:47:28.390 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-BF-TS: makespan=510.426 s, success=100.00%, cost=74.448024 USD
+02:47:28.390 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-BF-SS (1000 cloudlets)
+02:47:28.593 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-BF-SS: makespan=512.971 s, success=100.00%, cost=74.449699 USD
+02:47:28.593 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-WF-TS (1000 cloudlets)
+02:47:35.174 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-WF-TS: makespan=510.424 s, success=100.00%, cost=74.448022 USD
+02:47:35.174 INFO  c.c.c.simulation.SimulationRunner - Running EXP-NORMAL-WF-SS (1000 cloudlets)
+02:47:35.331 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-NORMAL-WF-SS: makespan=512.826 s, success=100.00%, cost=74.449604 USD
+02:47:35.331 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-FF-TS (3000 cloudlets)
+02:49:43.174 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-FF-TS: makespan=1715.565 s, success=100.00%, cost=241.828615 USD
+02:49:43.174 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-FF-SS (3000 cloudlets)
+02:49:43.792 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-FF-SS: makespan=1653.060 s, success=100.00%, cost=241.787471 USD
+02:49:43.792 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-BF-TS (3000 cloudlets)
+02:51:53.826 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-BF-TS: makespan=1715.565 s, success=100.00%, cost=241.828615 USD
+02:51:53.827 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-BF-SS (3000 cloudlets)
+02:51:54.470 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-BF-SS: makespan=1653.060 s, success=100.00%, cost=241.787471 USD
+02:51:54.470 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-WF-TS (3000 cloudlets)
+02:54:03.853 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-WF-TS: makespan=1715.385 s, success=100.00%, cost=241.828496 USD
+02:54:03.854 INFO  c.c.c.simulation.SimulationRunner - Running EXP-HIGH-WF-SS (3000 cloudlets)
+02:54:04.413 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-HIGH-WF-SS: makespan=1653.945 s, success=100.00%, cost=241.788054 USD
+02:54:04.413 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-FF-TS (5000 cloudlets)
+03:03:48.954 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-FF-TS: makespan=3184.446 s, success=100.00%, cost=408.623201 USD
+03:03:48.954 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-FF-SS (5000 cloudlets)
+03:03:50.216 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-FF-SS: makespan=2979.476 s, success=100.00%, cost=408.488282 USD
+03:03:50.216 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-BF-TS (5000 cloudlets)
+03:13:07.396 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-BF-TS: makespan=3184.446 s, success=100.00%, cost=408.623201 USD
+03:13:07.396 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-BF-SS (5000 cloudlets)
+03:13:08.512 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-BF-SS: makespan=2979.476 s, success=100.00%, cost=408.488282 USD
+03:13:08.512 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-WF-TS (5000 cloudlets)
+03:22:07.385 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-WF-TS: makespan=3184.576 s, success=100.00%, cost=408.623287 USD
+03:22:07.385 INFO  c.c.c.simulation.SimulationRunner - Running EXP-PEAK-WF-SS (5000 cloudlets)
+03:22:08.452 INFO  c.c.c.simulation.SimulationRunner - Finished EXP-PEAK-WF-SS: makespan=2979.511 s, success=100.00%, cost=408.488305 USD
+03:22:08.452 INFO  c.c.c.simulation.ExperimentRunner - Completed 18/18 experiments
+03:22:11.140 INFO  c.c.cloudsim.CyberAgentApplication - Delivery pipeline complete: 11 CSVs, 14 charts, 9 diagrams, PDF=true
+
+CyberAgent CloudSim complete
+  Results:  /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results
+  CSV:      11
+  Charts:   14
+  Diagrams: 9
+  English:  /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.html
+  Arabic:   /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.html
+  PDF:      rendered
+  Manifest: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/artifact-manifest.json
+
+--- results/pipeline-summary.txt ---
+CyberAgent CloudSim delivery pipeline
+Generated: 2026-12-03T00:22:11.140918436Z
+Artifacts: 99
+Charts: 14
+Diagrams: 9
+Screenshots: 0
+English report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.html
+Arabic report: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.html
+English PDF: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-EN.pdf
+Arabic PDF: /home/rasool/Documents/CyberAgent/CyberAgent-CloudSim/results/reports/CyberAgent-CloudSimulation-Report-AR.pdf
+PDF note: Rendered with /usr/bin/google-chrome
+
+Every performance and cost value in these artifacts came from a measured
+CloudSim Plus 8.0.0 experiment. The artifact manifest records SHA-256 hashes.

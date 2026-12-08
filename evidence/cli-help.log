@@ -1,7 +1,0 @@
-Usage: java -jar cyberagent-cloudsim-1.0.0.jar [options]
-  --config <dir>   configuration directory (default: config)
-  --results <dir>  output directory (default: results)
-  --no-pdf         generate HTML reports but skip Chrome PDF rendering
-  --pdf            render English and Arabic PDFs (default)
-  --help, -h       show this help
-

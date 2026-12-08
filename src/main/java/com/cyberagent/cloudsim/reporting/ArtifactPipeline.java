@@ -29,6 +29,7 @@ public final class ArtifactPipeline {
             List<Path> csvFiles,
             List<Path> charts,
             List<DiagramOutput> diagrams,
+            List<Path> screenshots,
             Path englishHtml,
             Path arabicHtml,
             Path englishPdf,
@@ -57,22 +58,32 @@ public final class ArtifactPipeline {
         Files.createDirectories(reportsDir);
 
         new CsvExporter(config, resultsDir).exportAll(results, company, scenarios);
-        final List<Path> csvFiles = List.of(
+        final ComparisonGenerator comparison = ComparisonGenerator.from(results);
+        comparison.writeCsv(resultsDir.resolve("baseline-vs-optimized.csv"));
+        final VmConfigurationComparison vmComparison = VmConfigurationComparison.from(config, results);
+        vmComparison.writeCsv(resultsDir.resolve("vm-configuration-comparison.csv"));
+        final List<Path> csvFiles = new ArrayList<>(List.of(
                 resultsDir.resolve("normal-load.csv"), resultsDir.resolve("high-load.csv"),
                 resultsDir.resolve("peak-load.csv"), resultsDir.resolve("performance-comparison.csv"),
                 resultsDir.resolve("cost-comparison.csv"), resultsDir.resolve("host-utilization.csv"),
                 resultsDir.resolve("vm-placement.csv"), resultsDir.resolve("all-cloudlet-results.csv"),
-                resultsDir.resolve("cost-per-vm.csv"));
+                resultsDir.resolve("cost-per-vm.csv"), resultsDir.resolve("baseline-vs-optimized.csv"),
+                resultsDir.resolve("vm-configuration-comparison.csv")));
         for (Path csv : csvFiles) {
             if (!Files.isRegularFile(csv) || Files.size(csv) < 10) {
                 throw new IOException("CSV export did not produce a usable file: " + csv);
             }
         }
 
-        final List<Path> charts = new ChartGenerator().generateAll(results, chartsDir);
+        final ChartGenerator chartsGenerator = new ChartGenerator();
+        final List<Path> charts = new ArrayList<>(chartsGenerator.generateAll(results, chartsDir));
+        charts.addAll(chartsGenerator.generateComparisonCharts(comparison, chartsDir));
+        charts.addAll(chartsGenerator.generateVmCharts(vmComparison, chartsDir));
         final List<DiagramOutput> diagrams = new DiagramGenerator().generateAll(config, results, diagramsDir);
+        final List<Path> screenshots = copyScreenshots(config, reportsDir);
         final HtmlReportGenerator.ReportBundle html = new HtmlReportGenerator()
-                .generate(config, company, results, charts, diagrams, reportsDir);
+                .generate(config, company, results, charts, diagrams, comparison, vmComparison,
+                        screenshots, reportsDir);
 
         Path englishPdf = null;
         Path arabicPdf = null;
@@ -99,11 +110,39 @@ public final class ArtifactPipeline {
 
         final List<Path> artifacts = collectArtifacts(resultsDir);
         final PipelineManifest manifest = new PipelineManifest(
-                resultsDir, csvFiles, charts, diagrams, html.englishHtml(), html.arabicHtml(),
+                resultsDir, csvFiles, charts, diagrams, screenshots, html.englishHtml(), html.arabicHtml(),
                 englishPdf, arabicPdf, pdfRendered, pdfNote, artifacts);
         writeManifest(config, company, results, manifest, resultsDir.resolve("artifact-manifest.json"));
         writeSummary(manifest, resultsDir.resolve("pipeline-summary.txt"));
         return manifest;
+    }
+
+    private static List<Path> copyScreenshots(final AppConfig config, final Path reportsDir)
+            throws IOException {
+        final Path source = config.configDirectory().toAbsolutePath().normalize()
+                .getParent().resolve("screenshots");
+        if (!Files.isDirectory(source)) {
+            return List.of();
+        }
+        final List<Path> sourceFiles;
+        try (var stream = Files.list(source)) {
+            sourceFiles = stream.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().toLowerCase().endsWith(".png"))
+                    .sorted()
+                    .toList();
+        }
+        if (sourceFiles.isEmpty()) {
+            return List.of();
+        }
+        final Path target = reportsDir.resolve("screenshots");
+        Files.createDirectories(target);
+        final List<Path> copied = new ArrayList<>();
+        for (Path file : sourceFiles) {
+            final Path destination = target.resolve(file.getFileName().toString());
+            Files.copy(file, destination, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            copied.add(destination);
+        }
+        return List.copyOf(copied);
     }
 
     private static List<Path> collectArtifacts(final Path root) throws IOException {
@@ -133,6 +172,7 @@ public final class ArtifactPipeline {
         json.append("  \"failedCloudlets\": ").append(results.stream().mapToInt(r -> r.metrics().failedCloudlets()).sum()).append(",\n");
         json.append("  \"charts\": ").append(manifest.charts().size()).append(",\n");
         json.append("  \"diagrams\": ").append(manifest.diagrams().size()).append(",\n");
+        json.append("  \"screenshots\": ").append(manifest.screenshots().size()).append(",\n");
         json.append("  \"pdfRendered\": ").append(manifest.pdfRendered()).append(",\n");
         json.append("  \"pdfNote\": \"").append(json(manifest.pdfNote())).append("\",\n");
         json.append("  \"seed\": ").append(config.seed()).append(",\n");
@@ -157,6 +197,7 @@ public final class ArtifactPipeline {
                 Artifacts: %d
                 Charts: %d
                 Diagrams: %d
+                Screenshots: %d
                 English report: %s
                 Arabic report: %s
                 English PDF: %s
@@ -166,7 +207,7 @@ public final class ArtifactPipeline {
                 Every performance and cost value in these artifacts came from a measured
                 CloudSim Plus 8.0.0 experiment. The artifact manifest records SHA-256 hashes.
                 """.formatted(Instant.now(), manifest.artifacts().size(), manifest.charts().size(),
-                manifest.diagrams().size(), manifest.englishHtml(), manifest.arabicHtml(),
+                manifest.diagrams().size(), manifest.screenshots().size(), manifest.englishHtml(), manifest.arabicHtml(),
                 manifest.englishPdf() == null ? "not rendered" : manifest.englishPdf(),
                 manifest.arabicPdf() == null ? "not rendered" : manifest.arabicPdf(),
                 manifest.pdfNote());

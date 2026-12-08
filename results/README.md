@@ -15,6 +15,8 @@ No rows are hand-written.
 | host-utilization.csv | CPU, RAM, bandwidth and PE utilization per host |
 | vm-placement.csv | VM-to-host placement by experiment |
 | workload-distribution.csv | Department/task counts and MI per scenario |
+| baseline-vs-optimized.csv | Fixed baseline versus measured best per scenario |
+| vm-configuration-comparison.csv | 12-VM measured costs, reservation cost/hour and rankings |
 | network-topology.csv | Validated 14-node topology and link values |
 | host-inventory.csv / vm-inventory.csv | Physical and virtual resource inventory |
 | departments.csv / employees.csv | Company model |
@@ -23,3 +25,6 @@ No rows are hand-written.
 
 Cost rates are illustrative and configurable in `config/application.properties`.
 They are not claimed to be a cloud provider's published prices.
+Per-cloudlet `Cost` is direct CPU (total MI) plus bandwidth and is labelled
+`CostSemantics=DIRECT_CPU_BANDWIDTH_USD`; memory, storage and platform are
+reported at VM level in `cost-per-vm.csv` and are never double counted.

@@ -11,12 +11,22 @@ class CostCalculatorTest {
             0.0000005, 0.0000000025, 0.00008, 0.000005, 0.00001);
 
     @Test
-    void computesOnlyDirectCpuAndBandwidthForCloudletRows() {
-        final CloudletSimple cloudlet = new CloudletSimple(1, 1000, 2);
+    void computesDirectCpuAndBandwidthForSinglePeCloudletRows() {
+        final CloudletSimple cloudlet = new CloudletSimple(1, 1000, 1);
         cloudlet.setFileSize(10);
         cloudlet.setOutputSize(5);
 
         final double expected = 1000 * RATES.cpuPerMi() + 15 * RATES.bandwidthPerMb();
+        assertEquals(expected, new CostCalculator(RATES).directCloudletCost(cloudlet), 1e-12);
+    }
+
+    @Test
+    void computesDirectCpuFromTotalMiForMultiPeCloudletRows() {
+        final CloudletSimple cloudlet = new CloudletSimple(2, 1000, 2);
+        cloudlet.setFileSize(10);
+        cloudlet.setOutputSize(5);
+
+        final double expected = 2000 * RATES.cpuPerMi() + 15 * RATES.bandwidthPerMb();
         assertEquals(expected, new CostCalculator(RATES).directCloudletCost(cloudlet), 1e-12);
     }
 

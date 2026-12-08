@@ -1,5 +1,6 @@
 package com.cyberagent.cloudsim.network;
 
+import com.cyberagent.cloudsim.config.NetworkLinkSpec;
 import org.cloudsimplus.core.CloudSimPlus;
 import org.cloudsimplus.datacenters.network.NetworkDatacenter;
 import org.cloudsimplus.hosts.network.NetworkHost;
@@ -10,49 +11,54 @@ import org.cloudsimplus.network.switches.RootSwitch;
 import java.util.List;
 
 /**
- * Builds the actual packet-level CloudSim Plus switch fabric. The switch
- * hierarchy mirrors the logical core/DMZ/LAN segmentation while remaining a
- * supported CloudSim Plus network model.
+ * Builds the packet-level CloudSim Plus switch fabric from the university
+ * network configuration. Every bandwidth is in Mbps and every configured
+ * delay is converted from milliseconds to CloudSim seconds before being
+ * passed to the switch API. No hard-coded fabric bandwidth or latency remains.
  */
 public final class NetworkFabricFactory {
-    private static final double LINK_BW_MBPS = 10_000;
-    private static final double SWITCH_DELAY_MS = 0.5;
-
     private NetworkFabricFactory() {
     }
 
     public static NetworkFabric create(
             final CloudSimPlus simulation,
             final NetworkDatacenter datacenter,
-            final List<NetworkHost> hosts) {
+            final List<NetworkHost> hosts,
+            final NetworkTopologyModel model) {
+        final NetworkLinkSpec core = link(model, "FW1", "SW-Core");
+        final NetworkLinkSpec dmzCore = link(model, "SW-Core", "SW-DMZ");
+        final NetworkLinkSpec lanCore = link(model, "SW-Core", "SW-LAN");
+        final NetworkLinkSpec dmzAccess = link(model, "LB1", "WEB1");
+        final NetworkLinkSpec lanAccess = link(model, "SW-LAN", "API1");
+
         final RootSwitch root = new RootSwitch(simulation, datacenter);
         root.setPorts(2);
-        root.setDownlinkBandwidth(LINK_BW_MBPS);
-        root.setSwitchingDelay(SWITCH_DELAY_MS);
+        root.setDownlinkBandwidth(core.bandwidthMbps());
+        root.setSwitchingDelay(toSeconds(core.delayMs()));
 
         final AggregateSwitch dmz = new AggregateSwitch(simulation, datacenter);
         dmz.setPorts(1);
-        dmz.setUplinkBandwidth(LINK_BW_MBPS);
-        dmz.setDownlinkBandwidth(LINK_BW_MBPS);
-        dmz.setSwitchingDelay(SWITCH_DELAY_MS);
+        dmz.setUplinkBandwidth(dmzCore.bandwidthMbps());
+        dmz.setDownlinkBandwidth(dmzAccess.bandwidthMbps());
+        dmz.setSwitchingDelay(toSeconds(dmzCore.delayMs()));
 
         final AggregateSwitch lan = new AggregateSwitch(simulation, datacenter);
         lan.setPorts(1);
-        lan.setUplinkBandwidth(LINK_BW_MBPS);
-        lan.setDownlinkBandwidth(LINK_BW_MBPS);
-        lan.setSwitchingDelay(SWITCH_DELAY_MS);
+        lan.setUplinkBandwidth(lanCore.bandwidthMbps());
+        lan.setDownlinkBandwidth(lanAccess.bandwidthMbps());
+        lan.setSwitchingDelay(toSeconds(lanCore.delayMs()));
 
         final EdgeSwitch dmzEdge = new EdgeSwitch(simulation, datacenter);
         dmzEdge.setPorts(4);
-        dmzEdge.setUplinkBandwidth(LINK_BW_MBPS);
-        dmzEdge.setDownlinkBandwidth(LINK_BW_MBPS);
-        dmzEdge.setSwitchingDelay(SWITCH_DELAY_MS);
+        dmzEdge.setUplinkBandwidth(dmzCore.bandwidthMbps());
+        dmzEdge.setDownlinkBandwidth(dmzAccess.bandwidthMbps());
+        dmzEdge.setSwitchingDelay(toSeconds(dmzAccess.delayMs()));
 
         final EdgeSwitch lanEdge = new EdgeSwitch(simulation, datacenter);
         lanEdge.setPorts(4);
-        lanEdge.setUplinkBandwidth(LINK_BW_MBPS);
-        lanEdge.setDownlinkBandwidth(LINK_BW_MBPS);
-        lanEdge.setSwitchingDelay(SWITCH_DELAY_MS);
+        lanEdge.setUplinkBandwidth(lanCore.bandwidthMbps());
+        lanEdge.setDownlinkBandwidth(lanAccess.bandwidthMbps());
+        lanEdge.setSwitchingDelay(toSeconds(lanAccess.delayMs()));
 
         root.getDownlinkSwitches().add(dmz);
         root.getDownlinkSwitches().add(lan);
@@ -80,5 +86,14 @@ public final class NetworkFabricFactory {
         }
 
         return new NetworkFabric(root, dmz, lan, dmzEdge, lanEdge);
+    }
+
+    private static NetworkLinkSpec link(final NetworkTopologyModel model, final String a, final String b) {
+        return model.linkBetween(a, b)
+                .orElseThrow(() -> new IllegalStateException("Missing configured link " + a + " -> " + b));
+    }
+
+    private static double toSeconds(final double delayMs) {
+        return delayMs / 1000.0;
     }
 }
